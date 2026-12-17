@@ -7,6 +7,12 @@
 # En el servidor, el frontend se publica con un túnel de Cloudflare que corre en el host como
 # servicio de systemd, fuera de compose (configuración de referencia en .cloudflared/).
 #
+# Los servicios que quedan corriendo tienen restart: always: vuelven solos si el proceso muere o
+# si se reinicia Docker o el equipo, aunque se hayan detenido con docker compose stop. Para que no
+# vuelvan hay que quitarlos con docker compose down (los volúmenes se conservan).
+# db-init no se repite. Al reiniciar Docker se ignora depends_on: el backend reintenta la conexión
+# a SQL Server y a Redis por su cuenta.
+#
 # Ver la sección "Inicializar y ejecutar el proyecto" del README.
 
 name: shopcart
@@ -15,6 +21,7 @@ services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     platform: linux/amd64
+    restart: always
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
@@ -58,6 +65,7 @@ services:
   # AOF para no perder sesiones al reiniciar; noeviction para no expulsar sesiones.
   redis:
     image: redis:7.4-alpine
+    restart: always
     command:
       - redis-server
       - --appendonly
@@ -83,6 +91,7 @@ services:
   # SMTP_HOST, SMTP_PORT, SMTP_USER y SMTP_PASSWORD por los de un proveedor real.
   mailpit:
     image: axllent/mailpit:v1.31.0
+    restart: always
     ports:
       - "${PUERTOS_HOST:-127.0.0.1}:${MAILPIT_UI_PORT:-8025}:8025"
     healthcheck:
@@ -94,6 +103,7 @@ services:
   backend:
     profiles: ["app"]
     build: ./Backend
+    restart: always
     depends_on:
       db-init:
         condition: service_completed_successfully
@@ -151,6 +161,7 @@ services:
   frontend:
     profiles: ["app"]
     build: ./Frontend
+    restart: always
     depends_on:
       backend:
         condition: service_healthy

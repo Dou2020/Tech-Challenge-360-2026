@@ -168,7 +168,7 @@ Comandos útiles:
 | `docker compose ps` | Ver el estado de los servicios |
 | `DB_RESET=true docker compose run --rm db-init` | Borrar y volver a crear la base con los datos iniciales |
 | `DB_PRUEBAS=true docker compose run --rm db-init` | Ejecutar las pruebas de integridad de la base (`Database/pruebas`); no deja datos |
-| `docker compose down` | Detener todo y conservar los datos |
+| `docker compose down` | Detener todo y conservar los datos. Usa `down` y no `stop`: los servicios tienen `restart: always` y uno detenido con `stop` vuelve a arrancar cuando se reinicia Docker o el equipo |
 | `docker compose down -v` | Detener todo y borrar el volumen de la base |
 
 `docker compose up` no borra la base en cada arranque: `db-init` la crea solo si no existe y, si ya existe, aplica solo los scripts incrementales de `Database/scripts` (prefijo numérico 100 en adelante, idempotentes) para actualizarla sin perder datos. En equipos con Apple Silicon, la imagen de SQL Server corre emulada (`platform: linux/amd64`).
