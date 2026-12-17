@@ -13,11 +13,12 @@ import { pinoHttp } from 'pino-http';
 import swaggerUi from 'swagger-ui-express';
 import { parse } from 'yaml';
 import { env } from './config/env.js';
+import { crearContenedor, type Contenedor } from './contenedor.js';
 import { logger } from './config/logger.js';
-import { imagenes } from './shared/almacenamiento/imagenes.js';
-import { AppError } from './shared/errors/AppError.js';
-import { errorHandler } from './middlewares/errorHandler.js';
-import { notFound } from './middlewares/notFound.js';
+import { imagenes } from './infraestructura/almacenamiento/imagenes.js';
+import { AppError } from './nucleo/errores/AppError.js';
+import { errorHandler } from './http/middlewares/errorHandler.js';
+import { notFound } from './http/middlewares/notFound.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import {
   atributosRoutes,
@@ -33,7 +34,6 @@ import { cuponesRoutes } from './modules/cupones/cupones.routes.js';
 import { direccionesRoutes } from './modules/direcciones/direcciones.routes.js';
 import { tarjetasRoutes } from './modules/tarjetas/tarjetas.routes.js';
 import { inventarioRoutes } from './modules/inventario/inventario.routes.js';
-import { pedidosRoutes } from './modules/pedidos/pedidos.routes.js';
 import { reportesRoutes } from './modules/reportes/reportes.routes.js';
 import { bitacoraRoutes } from './modules/bitacora/bitacora.routes.js';
 import { configuracionRoutes } from './modules/configuracion/configuracion.routes.js';
@@ -43,7 +43,6 @@ import {
   sucursalesPublicasRoutes,
   sucursalesRoutes,
 } from './modules/sucursales/sucursales.routes.js';
-import { sistemaRoutes } from './modules/sistema/sistema.routes.js';
 
 // Funciona igual desde src/ (tsx, vitest) y desde dist/ (la imagen copia src/docs/openapi.yaml).
 const especificacionOpenApi = parse(
@@ -74,7 +73,12 @@ const errorRangoImagen: ErrorRequestHandler = (error, _req, res, next) => {
   next(error);
 };
 
-export function createApp(): Express {
+/**
+ * Arma la aplicación Express con las features del contenedor. Sin argumento usa el contenedor real
+ * (así lo llaman server.ts y las pruebas de integración).
+ */
+export function createApp(contenedor: Contenedor = crearContenedor()): Express {
+  const { features } = contenedor;
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1); // detrás de nginx en docker compose
@@ -96,7 +100,7 @@ export function createApp(): Express {
   app.use(express.json({ limit: '100kb' }));
 
   const api = Router();
-  api.use(sistemaRoutes);
+  api.use(features.sistema.routes);
   api.use('/auth', authRoutes);
   api.use('/catalogo', catalogoPublicoRoutes);
   api.use('/catalogo', sucursalesPublicasRoutes);
@@ -112,7 +116,7 @@ export function createApp(): Express {
   api.use('/carrito', carritoRoutes);
   api.use('/cupones', cuponesRoutes);
   api.use('/checkout', checkoutRoutes);
-  api.use('/pedidos', pedidosRoutes);
+  api.use('/pedidos', features.pedidos.routes);
   api.use('/reportes', reportesRoutes);
   api.use('/perfil', perfilRoutes);
   api.use('/usuarios', usuariosRoutes);

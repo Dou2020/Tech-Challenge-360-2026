@@ -1,7 +1,8 @@
 import { z } from 'zod';
-import { esquemaId, filtroTexto } from '../../shared/utils/esquemas.js';
-import { filtroFecha, rangoValido } from '../../shared/utils/fechas.js';
-import { camposPaginacion } from '../../shared/utils/paginacion.js';
+import { esquemaId, filtroTexto } from '../../http/esquemas.js';
+import { filtroFecha } from '../../http/esquemas.js';
+import { rangoValido } from '../../nucleo/fechas.js';
+import { camposPaginacion } from '../../http/esquemas.js';
 
 export const listarBitacoraQuery = z
   .object({

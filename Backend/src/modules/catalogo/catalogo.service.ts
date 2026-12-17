@@ -1,15 +1,13 @@
 import { env } from '../../config/env.js';
 import { logger } from '../../config/logger.js';
-import { imagenes } from '../../shared/almacenamiento/imagenes.js';
-import { cache, type ResultadoCache } from '../../shared/cache/cache.js';
-import { AppError } from '../../shared/errors/AppError.js';
-import { aIso, aIsoOpcional } from '../../shared/utils/fechas.js';
-import { aMonto, aMontoOpcional } from '../../shared/utils/montos.js';
-import {
-  respuestaPaginada,
-  type Paginacion,
-  type RespuestaPaginada,
-} from '../../shared/utils/paginacion.js';
+import { imagenes } from '../../infraestructura/almacenamiento/imagenes.js';
+import { cache } from '../../infraestructura/redis/cache.js';
+import { type ResultadoCache } from '../../nucleo/puertos/cache.js';
+import { AppError } from '../../nucleo/errores/AppError.js';
+import { aIso, aIsoOpcional } from '../../nucleo/fechas.js';
+import { aMonto, aMontoOpcional } from '../../nucleo/montos.js';
+import { respuestaPaginada } from '../../infraestructura/sqlserver/paginacionSp.js';
+import { type Paginacion, type RespuestaPaginada } from '../../nucleo/paginacion.js';
 import { catalogoRepository } from './catalogo.repository.js';
 import type {
   Atributo,

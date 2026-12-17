@@ -1,5 +1,6 @@
-import { cache, type ResultadoCache } from '../../shared/cache/cache.js';
-import { claves } from '../../shared/cache/claves.js';
+import { cache } from '../../infraestructura/redis/cache.js';
+import { type ResultadoCache } from '../../nucleo/puertos/cache.js';
+import { claves } from '../../infraestructura/redis/claves.js';
 import { configuracionRepository } from './configuracion.repository.js';
 import type { FilaConfiguracion, Parametro } from './configuracion.types.js';
 

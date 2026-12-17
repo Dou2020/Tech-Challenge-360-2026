@@ -1,13 +1,13 @@
 import { Router } from 'express';
-import { authenticate } from '../../middlewares/authenticate.js';
+import { authenticate } from '../compat.js';
 import {
   limitarEstablecerContrasena,
   limitarLogin,
   limitarOlvido,
   limitarRegistro,
   limitarVerificarToken,
-} from '../../middlewares/rateLimit.js';
-import { validate } from '../../middlewares/validate.js';
+} from '../../http/middlewares/rateLimit.js';
+import { validate } from '../../http/middlewares/validate.js';
 import { authController } from './auth.controller.js';
 import {
   establecerContrasenaSchema,

@@ -1,9 +1,9 @@
 import { Router, type RequestHandler } from 'express';
-import { authenticate, authenticateOpcional } from '../../middlewares/authenticate.js';
-import { authorize } from '../../middlewares/authorize.js';
-import { guestCart } from '../../middlewares/guestCart.js';
-import { validate } from '../../middlewares/validate.js';
-import { AppError } from '../../shared/errors/AppError.js';
+import { authenticate, authenticateOpcional } from '../compat.js';
+import { authorize } from '../../http/middlewares/authorize.js';
+import { guestCart } from '../../http/middlewares/guestCart.js';
+import { validate } from '../../http/middlewares/validate.js';
+import { AppError } from '../../nucleo/errores/AppError.js';
 import { carritoController as c } from './carrito.controller.js';
 import {
   actualizarItemBody,

@@ -1,6 +1,6 @@
 import type { CookieOptions, RequestHandler, Response } from 'express';
 import { env } from '../../config/env.js';
-import { AppError } from '../../shared/errors/AppError.js';
+import { AppError } from '../../nucleo/errores/AppError.js';
 import type {
   EstablecerContrasenaBody,
   LoginBody,
@@ -10,7 +10,7 @@ import type {
 } from './auth.schemas.js';
 import { authService } from './auth.service.js';
 import type { ResultadoSesion } from './auth.types.js';
-import { extraerBearer } from './tokens.js';
+import { extraerBearer } from '../../infraestructura/seguridad/tokens.js';
 
 export const COOKIE_REFRESH = 'refreshToken';
 

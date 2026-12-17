@@ -1,8 +1,8 @@
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app.js';
-import { closePool } from '../../src/config/database.js';
-import { closeRedis, connectRedis } from '../../src/config/redis.js';
+import { closePool } from '../../src/infraestructura/sqlserver/database.js';
+import { closeRedis, connectRedis } from '../../src/infraestructura/redis/cliente.js';
 import {
   clienteComo,
   clienteHttp,

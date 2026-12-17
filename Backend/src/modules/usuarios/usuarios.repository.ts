@@ -1,6 +1,7 @@
 import sql from 'mssql';
-import { executeSp, type ResultadoSp } from '../../db/executeSp.js';
-import { parametrosPaginacion, type Paginacion } from '../../shared/utils/paginacion.js';
+import { executeSp, type ResultadoSp } from '../../infraestructura/sqlserver/executeSp.js';
+import { parametrosPaginacion } from '../../infraestructura/sqlserver/paginacionSp.js';
+import { type Paginacion } from '../../nucleo/paginacion.js';
 import { authRepository } from '../auth/auth.repository.js';
 import type { FilaUsuario } from '../auth/auth.types.js';
 import type {

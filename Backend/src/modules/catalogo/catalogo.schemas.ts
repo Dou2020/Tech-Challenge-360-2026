@@ -5,9 +5,9 @@ import {
   filtroTexto,
   textoObligatorio,
   textoOpcional,
-} from '../../shared/utils/esquemas.js';
-import { esquemaMonto } from '../../shared/utils/montos.js';
-import { camposPaginacion } from '../../shared/utils/paginacion.js';
+} from '../../http/esquemas.js';
+import { esquemaMonto } from '../../http/esquemas.js';
+import { camposPaginacion } from '../../http/esquemas.js';
 
 /** Las longitudes coinciden con los parámetros de los SPs: un texto más largo se truncaría. */
 const MAX_NOMBRE_CATEGORIA = 100;

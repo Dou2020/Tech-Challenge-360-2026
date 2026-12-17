@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { authenticate } from '../../middlewares/authenticate.js';
-import { authorize } from '../../middlewares/authorize.js';
-import { validate } from '../../middlewares/validate.js';
-import { paramsId } from '../../shared/utils/esquemas.js';
+import { authenticate } from '../compat.js';
+import { authorize } from '../../http/middlewares/authorize.js';
+import { validate } from '../../http/middlewares/validate.js';
+import { paramsId } from '../../http/esquemas.js';
 import { sucursalesController as c } from './sucursales.controller.js';
 import { estadoSucursalBody, listarSucursalesQuery, sucursalBody } from './sucursales.schemas.js';
 

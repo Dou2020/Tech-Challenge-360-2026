@@ -9,8 +9,8 @@ import { randomUUID } from 'node:crypto';
 import type { Express } from 'express';
 import request, { type Response, type Test } from 'supertest';
 import { expect } from 'vitest';
-import { bandejaEnMemoria, type MensajeEnviado } from '../../src/shared/correo/correo.js';
-import type { Rol } from '../../src/shared/types/express.js';
+import { bandejaEnMemoria, type MensajeEnviado } from '../../src/infraestructura/correo/correo.js';
+import type { Rol } from '../../src/nucleo/usuario.js';
 
 export interface Credenciales {
   correo: string;

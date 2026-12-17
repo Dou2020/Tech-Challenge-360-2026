@@ -1,32 +1,34 @@
 import { logger } from '../../config/logger.js';
-import { cache, type ResultadoCache } from '../../shared/cache/cache.js';
-import { claves } from '../../shared/cache/claves.js';
-import { correo as correoSaliente } from '../../shared/correo/correo.js';
-import { cuentaExistente } from '../../shared/correo/plantillas.js';
-import { AppError } from '../../shared/errors/AppError.js';
-import type { Rol } from '../../shared/types/express.js';
+import { cache } from '../../infraestructura/redis/cache.js';
+import { type ResultadoCache } from '../../nucleo/puertos/cache.js';
+import { claves } from '../../infraestructura/redis/claves.js';
+import { correo as correoSaliente } from '../../infraestructura/correo/correo.js';
+import { cuentaExistente } from '../../infraestructura/correo/plantillas.js';
+import { AppError } from '../../nucleo/errores/AppError.js';
+import type { Rol } from '../../nucleo/usuario.js';
 import {
   hashearContrasena,
   verificarContraHashFicticio,
   verificarContrasena,
-} from '../../shared/utils/contrasenas.js';
+} from '../../infraestructura/seguridad/contrasenas.js';
 import { enlaceRecuperar, enviarEnlaceContrasena } from './enlacesContrasena.js';
 import { authRepository } from './auth.repository.js';
+import { ROLES, type Usuario, type UsuarioSesion } from '../../nucleo/usuario.js';
 import {
-  ROLES,
   type DatosRegistro,
   type FilaUsuario,
   type ResultadoRefresh,
   type ResultadoSesion,
-  type Usuario,
-  type UsuarioSesion,
 } from './auth.types.js';
 import { intentosStore } from './intentos.store.js';
-import { exigirRedis } from './redisFailClosed.js';
-import { revocacionStore } from './revocacion.store.js';
-import { sesionesStore } from './sesiones.store.js';
+import { exigirRedis } from '../../infraestructura/redis/failClosed.js';
+import { revocacionStore } from '../../infraestructura/redis/revocacion.redis.js';
+import { sesionesStore } from '../../infraestructura/redis/sesiones.redis.js';
 import { tokensContrasenaStore, type PropositoToken } from './tokensContrasena.store.js';
-import { firmarAccessToken, leerAccessTokenParaRevocar } from './tokens.js';
+import {
+  firmarAccessToken,
+  leerAccessTokenParaRevocar,
+} from '../../infraestructura/seguridad/tokens.js';
 
 /** Vida de la caché shopcart:usuario:{id} (la usan refresh y /me). */
 export const TTL_CACHE_USUARIO_SEG = 900;

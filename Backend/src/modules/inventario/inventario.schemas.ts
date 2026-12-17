@@ -5,9 +5,10 @@ import {
   filtroTexto,
   textoObligatorio,
   textoOpcional,
-} from '../../shared/utils/esquemas.js';
-import { filtroFecha, rangoValido } from '../../shared/utils/fechas.js';
-import { camposPaginacion } from '../../shared/utils/paginacion.js';
+} from '../../http/esquemas.js';
+import { filtroFecha } from '../../http/esquemas.js';
+import { rangoValido } from '../../nucleo/fechas.js';
+import { camposPaginacion } from '../../http/esquemas.js';
 
 /** Las longitudes coinciden con los parámetros de los SPs. */
 const MAX_TEXTO = 150;

@@ -1,5 +1,9 @@
 import sql from 'mssql';
-import { executeSp, type NombreSp, type ParametroSp } from '../../db/executeSp.js';
+import {
+  executeSp,
+  type NombreSp,
+  type ParametroSp,
+} from '../../infraestructura/sqlserver/executeSp.js';
 import type {
   DatosEntrega,
   DatosPago,

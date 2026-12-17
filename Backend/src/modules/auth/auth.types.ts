@@ -1,6 +1,4 @@
-import type { Rol } from '../../shared/types/express.js';
-
-export const ROLES = ['Cliente', 'Operador', 'Administrador'] as const satisfies readonly Rol[];
+import type { AccessTokenEmitido, UsuarioSesion } from '../../nucleo/usuario.js';
 
 /** Fila de SP_Auth_RegistrarCliente y SP_Usuarios_ObtenerPorId. */
 export interface FilaUsuario {
@@ -37,36 +35,6 @@ export interface DatosRegistro {
   nombre: string;
   apellido: string;
   telefono: string | null;
-}
-
-/** Usuario completo; es lo que se guarda en la caché shopcart:usuario:{id}. */
-export interface Usuario {
-  idUsuario: number;
-  correo: string;
-  nombre: string;
-  apellido: string;
-  telefono: string | null;
-  rol: Rol;
-  activo: boolean;
-  /** ISO 8601 UTC. */
-  fechaCreacion: string;
-  /** true si aún no creó su contraseña: espera el enlace del correo (se puede reenviar). */
-  contrasenaPendiente: boolean;
-}
-
-/** Usuario de la sesión, tal como lo reciben el login, el registro y GET /auth/me. */
-export interface UsuarioSesion {
-  idUsuario: number;
-  nombre: string;
-  apellido: string;
-  correo: string;
-  rol: Rol;
-}
-
-export interface AccessTokenEmitido {
-  accessToken: string;
-  /** Segundos de vida del access token. */
-  expiraEn: number;
 }
 
 /** Resultado del login; el controlador pone refreshToken en la cookie. */

@@ -1,6 +1,6 @@
 import type { Request, RequestHandler, Response } from 'express';
-import { AppError } from '../../shared/errors/AppError.js';
-import type { ResultadoCache } from '../../shared/cache/cache.js';
+import { AppError } from '../../nucleo/errores/AppError.js';
+import type { ResultadoCache } from '../../nucleo/puertos/cache.js';
 import type {
   ActualizarVarianteBody,
   AtributoBody,

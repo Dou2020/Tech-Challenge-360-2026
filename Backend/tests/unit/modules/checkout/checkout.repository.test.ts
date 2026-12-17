@@ -1,13 +1,13 @@
 import sql from 'mssql';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { executeSp } from '../../../../src/db/executeSp.js';
+import { executeSp } from '../../../../src/infraestructura/sqlserver/executeSp.js';
 import { checkoutRepository } from '../../../../src/modules/checkout/checkout.repository.js';
 import type {
   DatosPago,
   FilaPedidoCreado,
 } from '../../../../src/modules/checkout/checkout.types.js';
 
-vi.mock('../../../../src/db/executeSp.js', () => ({ executeSp: vi.fn() }));
+vi.mock('../../../../src/infraestructura/sqlserver/executeSp.js', () => ({ executeSp: vi.fn() }));
 
 const CLAVE = '6f1c1d3a-0b0e-4f7b-9d1a-1d2c3b4a5e6f';
 

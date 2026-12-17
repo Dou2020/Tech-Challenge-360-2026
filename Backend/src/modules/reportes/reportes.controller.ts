@@ -1,6 +1,6 @@
 import type { RequestHandler, Response } from 'express';
-import type { ResultadoCache } from '../../shared/cache/cache.js';
-import { transmitirEventos } from '../../shared/eventos/transmitir.js';
+import type { ResultadoCache } from '../../nucleo/puertos/cache.js';
+import { transmitirEventos } from '../compat.js';
 import type {
   CarritosQuery,
   RangoQuery,

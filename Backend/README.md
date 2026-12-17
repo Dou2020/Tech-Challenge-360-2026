@@ -230,63 +230,56 @@ Para iniciar sesión usa los usuarios de [Credenciales de prueba](../README.md#c
 
 ## Estructura del proyecto
 
-El backend está organizado **por módulo de negocio** y, dentro de cada módulo, **por capas**.
+El backend sigue **Vertical Slice** con la regla de dependencias de **Clean Architecture**:
+
+- Cada endpoint (o job) es un *slice*: una carpeta `src/features/<feature>/<caso>/` con su entrada HTTP, su caso de uso y su adaptador de datos. Cambiar "cancelar pedido" toca solo `cancelar-pedido/`.
+- El caso de uso depende de **puertos** (interfaces), no de implementaciones. La **raíz de composición** le conecta los adaptadores: `src/contenedor.ts` crea los puertos comunes y cada `<feature>.modulo.ts` arma sus casos.
+- Las reglas de negocio críticas siguen en los stored procedures, como exige el enunciado (transacciones, bloqueos, existencias, cupones, idempotencia y transiciones). Por eso el dominio en TypeScript es delgado a propósito: tipos, DTOs y políticas puras, como el filtro de eventos del stream o el orden "invalidar la caché → publicar el evento".
+- Una feature nunca importa otra. Si necesita algo de otra, declara un puerto y el contenedor le pasa la implementación.
+
+> **Migración en curso.** `sistema` y `pedidos` ya están en `src/features/`. Los demás módulos siguen en `src/modules/` con la estructura anterior (`routes → controller → service → repository`) y toman `authenticate` de `src/modules/compat.ts` hasta que se migren. El contrato de la API es el mismo en los dos casos.
 
 ```
 Backend/
 ├── src/
-│   ├── app.ts                    # Configura Express: helmet, cors, cookies, json, rutas y errorHandler
-│   ├── server.ts                 # Arranque del servidor, del job de reservas y cierre ordenado del pool
+│   ├── app.ts                    # createApp(contenedor = crearContenedor()): helmet, cors, cookies, json, features en /api y errorHandler
+│   ├── server.ts                 # Arranque del servidor, del job de reservas y cierre ordenado (streams, pool, Redis)
+│   ├── contenedor.ts             # Raíz de composición: puertos comunes, middlewares que dependen de ellos y cada feature
 │   ├── config/
 │   │   ├── env.ts                # Variables de entorno validadas con zod
-│   │   ├── logger.ts             # Logger pino (JSON); oculta Authorization y cookies
-│   │   ├── database.ts           # Pool de conexiones mssql
-│   │   └── redis.ts              # Cliente de Redis con reconexión automática
-│   ├── db/
-│   │   ├── executeSp.ts          # Único punto de ejecución de stored procedures
-│   │   └── sqlErrorMapper.ts     # Traduce THROW 50xxx de SQL Server a errores HTTP
-│   ├── middlewares/
-│   │   ├── authenticate.ts       # Verifica el access token y que no esté revocado en Redis (401)
-│   │   ├── authorize.ts          # Control por rol (403 si no tiene permiso)
-│   │   ├── validate.ts           # Valida body/query/params con un esquema zod
-│   │   ├── idempotencyKey.ts     # Exige el header Idempotency-Key en el pago
-│   │   ├── guestCart.ts          # Lee el header X-Cart-Token del carrito de invitado
-│   │   ├── rateLimit.ts          # Límite por IP en login, registro y rutas de contraseña, con store en Redis (extra)
-│   │   ├── subirImagen.ts        # multer: recibe la imagen multipart (límite de tamaño, 1 archivo)
-│   │   ├── errorHandler.ts       # Manejo centralizado de errores
-│   │   └── notFound.ts
-│   ├── modules/
-│   │   ├── auth/                 # Registro, login, refresh con rotación, logout, crear y recuperar contraseña
-│   │   │   ├── sesiones.store.ts   # Sesiones en Redis y script Lua de rotación atómica
-│   │   │   ├── revocacion.store.ts # Lista de access tokens revocados
-│   │   │   ├── intentos.store.ts   # Contador de intentos fallidos y bloqueo temporal
-│   │   │   ├── tokensContrasena.store.ts # Tokens de un solo uso de los enlaces de contraseña
-│   │   │   └── enlacesContrasena.ts      # Emite el token y manda el correo con el enlace
-│   │   ├── perfil/               # Datos y contraseña del propio usuario
-│   │   ├── usuarios/             # Gestión y desactivación de usuarios (Administrador)
-│   │   ├── direcciones/          # Direcciones de entrega del cliente
-│   │   ├── tarjetas/             # Tarjetas guardadas del cliente (titular, marca, tipo y últimos 4)
-│   │   ├── catalogo/             # Catálogo público, categorías, productos, variantes, atributos
-│   │   ├── sucursales/           # Sucursales de retiro: lista pública (/api/catalogo/sucursales) y gestión del Admin
-│   │   ├── inventario/           # Existencias, kardex, entradas y ajustes
-│   │   ├── carrito/              # Carrito de cliente e invitado, cupón aplicado
-│   │   ├── cupones/              # CRUD de cupones (Administrador)
-│   │   ├── checkout/             # Reserva de existencia y pago idempotente
-│   │   ├── pedidos/              # Ciclo de vida, cancelación y devoluciones
-│   │   ├── reportes/             # Dashboard y reportes de ventas
-│   │   ├── bitacora/             # Consulta de la bitácora (Administrador)
-│   │   ├── configuracion/        # Parámetros del sistema
-│   │   └── sistema/              # Health check
+│   │   └── logger.ts             # Logger pino (JSON); oculta Authorization y cookies
+│   ├── nucleo/                   # Núcleo: no importa infraestructura, http, features ni paquetes de E/S
+│   │   ├── errores/              # AppError y el catálogo de códigos de error (codigos.ts)
+│   │   ├── puertos/              # Interfaces: Cache, PublicadorEventos, SuscriptorEventos, Correo, RevocacionSesiones,
+│   │   │                         # VerificadorTokens, Registro, Reloj. PuertosComunes los agrupa
+│   │   ├── usuario.ts            # Rol, ROLES, UsuarioAutenticado, Usuario
+│   │   ├── eventos.ts            # EventoPedido y FiltroEvento
+│   │   └── fechas.ts, montos.ts, paginacion.ts   # Funciones y tipos puros (aIso, rangoFechas, aMonto, RespuestaPaginada)
+│   ├── infraestructura/          # Adaptadores que comparten varias features (implementan los puertos)
+│   │   ├── sqlserver/            # database.ts (pool mssql), executeSp.ts (único punto de ejecución de SPs),
+│   │   │                         # sqlErrorMapper.ts (THROW 50xxx → código HTTP), paginacionSp.ts
+│   │   ├── redis/                # cliente.ts, cache.ts y claves.ts (cache-aside), eventos.ts (pub/sub de pedidos),
+│   │   │                         # sesiones.redis.ts (rotación Lua), revocacion.redis.ts, failClosed.ts
+│   │   ├── seguridad/            # tokens.ts (JWT) y contrasenas.ts (argon2id)
+│   │   ├── correo/               # correo.ts (SMTP con nodemailer o bandeja en memoria) y plantillas.ts (HTML y texto)
+│   │   └── almacenamiento/       # imagenes.ts: guarda imágenes en disco (bytes mágicos, nombre UUID) y las borra
+│   ├── http/                     # Adaptador de entrada común
+│   │   ├── middlewares/          # authenticate (fábrica), authorize, validate, idempotencyKey, guestCart,
+│   │   │                         # rateLimit, subirImagen (multer), errorHandler, notFound
+│   │   ├── sse/                  # stream.ts (ping, revocación, límite de conexiones) y transmitir.ts
+│   │   ├── esquemas.ts           # Helpers zod comunes (ids, textos, montos, filtros de fecha, paginación)
+│   │   ├── peticion.ts           # validado(res) e idSolicitante(req)
+│   │   ├── comun.ts              # HttpComun: authenticate, authenticateOpcional y transmitirEventos ya armados
+│   │   └── express.d.ts          # req.usuario, req.tokenCarrito y req.claveIdempotencia
+│   ├── features/
+│   │   ├── sistema/              # Health check: la feature mínima, para copiar al crear una nueva
+│   │   └── pedidos/              # Ciclo de vida, cancelación, devoluciones y stream de pedidos
+│   ├── modules/                  # Módulos aún sin migrar (por capas)
+│   │   ├── auth/  perfil/  usuarios/  direcciones/  tarjetas/  catalogo/  sucursales/
+│   │   ├── inventario/  carrito/  cupones/  checkout/  reportes/  bitacora/  configuracion/
+│   │   └── compat.ts             # authenticate y transmitirEventos para los módulos sin migrar
 │   ├── jobs/
 │   │   └── liberarReservas.job.ts  # Ejecuta SP_Inventario_LiberarReservasVencidas periódicamente
-│   ├── shared/
-│   │   ├── cache/                # cache.ts (getOrSet, invalidar) y claves.ts (claves y namespaces)
-│   │   ├── eventos/              # eventos.ts: aviso de cambios en pedidos por Redis pub/sub (publicar, suscribir)
-│   │   ├── correo/               # correo.ts (SMTP con nodemailer o bandeja en memoria) y plantillas.ts (HTML y texto)
-│   │   ├── almacenamiento/       # imagenes.ts: guarda imágenes en disco (bytes mágicos, nombre UUID) y las borra
-│   │   ├── errors/               # AppError y catálogo de códigos de error
-│   │   ├── utils/                # Paginación, montos, fechas (filtros desde/hasta), esquemas zod comunes
-│   │   └── types/                # Extensiones de tipos de Express (usuario autenticado, token de carrito)
 │   └── docs/
 │       └── openapi.yaml          # Especificación OpenAPI servida en /api/docs
 ├── tests/                        # Ver "Pruebas"
@@ -306,35 +299,83 @@ Backend/
 └── tsconfig.build.json           # Compilación a dist/ (solo src)
 ```
 
-Cada módulo sigue la misma estructura:
+Cada feature sigue la misma estructura, con una carpeta por caso de uso:
 
 ```
-modules/pedidos/
-├── pedidos.routes.ts       # Endpoints, middlewares de auth, rol y validación
-├── pedidos.controller.ts   # Lee la request, llama al servicio y responde
-├── pedidos.service.ts      # Lógica de negocio
-├── pedidos.repository.ts   # Llama a los stored procedures del módulo
-├── pedidos.schemas.ts      # Esquemas zod de entrada
-└── pedidos.types.ts        # Tipos y DTOs del módulo
+features/pedidos/
+├── pedidos.modulo.ts               # crearPedidos(puertos, http): arma cada caso con su adaptador y registra las rutas en orden
+├── compartido/                     # Lo que usan 2 o más slices de pedidos
+│   ├── pedido.tipos.ts             # DTOs de la API (PedidoDetalle, PedidoResumen…)
+│   ├── pedido.sp.ts                # Filas del SP, armarDetalle y la lectura del detalle (SP_Pedidos_ObtenerPorId)
+│   ├── avisosPedido.ts             # Política: invalidar 'reportes' y después publicar el evento
+│   └── pedido.schema.ts            # paramsPedido
+├── cancelar-pedido/
+│   ├── cancelarPedido.endpoint.ts  # POST /:id/cancelar: authorize, validate, lee la petición y responde
+│   ├── cancelarPedido.schema.ts    # Body (zod)
+│   ├── cancelarPedido.caso.ts      # PuertosCancelarPedido y crearCancelarPedido(puertos)
+│   └── cancelarPedido.sp.ts        # Implementa el puerto con SP_Pedidos_Cancelar
+├── cambiar-estado/   registrar-devolucion/   listar-pedidos/   obtener-pedido/
+└── historial-pedido/   listar-devoluciones/   listar-estados/   stream-pedidos/
 ```
+
+El caso de uso declara lo que necesita y no sabe de dónde viene:
+
+```ts
+// cancelarPedido.caso.ts
+export interface PuertosCancelarPedido {
+  pedidos: { cancelar(comando: ComandoCancelarPedido): Promise<PedidoDetalle> };
+  avisos: AvisosPedido; // invalida 'reportes' y después publica el evento, en ese orden
+}
+
+export function crearCancelarPedido({ pedidos, avisos }: PuertosCancelarPedido) {
+  return async (comando: ComandoCancelarPedido): Promise<PedidoDetalle> =>
+    avisos.cambio('CANCELADO', await pedidos.cancelar(comando));
+}
+
+export type CancelarPedido = ReturnType<typeof crearCancelarPedido>;
+```
+
+`pedidos.modulo.ts` le pasa el adaptador (`crearCancelarPedido({ pedidos: cancelarPedidoSp, avisos })`) y el endpoint recibe la función ya armada. Las consultas sin orquestación usan la misma plantilla con un `.caso.ts` de pocas líneas, para que todos los slices se lean igual.
 
 ## Responsabilidad de cada capa
 
-| Capa | Responsabilidad | No debe |
-| :--- | :--- | :--- |
-| Rutas | Declarar endpoints, aplicar `authenticate`, `authorize` y `validate` | Contener lógica |
-| Controlador | Traducir HTTP ↔ servicio (params, usuario autenticado, código de respuesta) | Contener reglas de negocio |
-| Servicio | Reglas de negocio y orquestación entre repositorios | Conocer Express ni SQL |
-| Repositorio | Invocar SPs con `executeSp('SP_Modulo_Proceso', params)` y mapear el resultado | Construir SQL |
-| Stored procedure | Transacciones, bloqueos y reglas críticas de integridad | Concatenar SQL dinámico (solo `sp_executesql` con parámetros) |
+El sufijo del archivo indica su capa:
+
+| Archivo | Capa | Responsabilidad | No debe |
+| :--- | :--- | :--- | :--- |
+| `<caso>.endpoint.ts` | Presentación | `registrar<Caso>(router, caso)`: método, ruta, `authorize` y `validate`; lee `res.locals.validado` y `req.usuario`, llama al caso y responde con el status | Contener reglas, importar adaptadores o `infraestructura/`, ni importar el caso como valor (solo su tipo) |
+| `<caso>.schema.ts` | Presentación | Esquemas zod del slice (en `compartido/` si los usan varios) | Lo mismo que el endpoint |
+| `<caso>.caso.ts` | Aplicación | Declara `Puertos<Caso>` y exporta `crear<Caso>(puertos)`, que devuelve la función del caso de uso. Orquesta los puertos: SP, caché, eventos, correo y registro | Conocer Express, SQL, Redis ni ningún paquete de E/S |
+| `compartido/*` sin sufijo de adaptador | Dominio de la feature | Tipos, DTOs y políticas puras | Lo mismo que el caso |
+| `<caso>.sp.ts`, `<caso>.redis.ts` | Infraestructura | Implementa el puerto: `executeSp('SP_Modulo_Proceso', params)` y el mapeo de las filas al DTO | Construir SQL, importar `http/` ni Express |
+| `<feature>.modulo.ts` | Composición | Crea cada caso con sus adaptadores y registra las rutas en el orden correcto (`/estados` y `/stream` antes de `/:id`) | Contener reglas |
+| Stored procedure | Base de datos | Transacciones, bloqueos y reglas críticas de integridad | Concatenar SQL dinámico (solo `sp_executesql` con parámetros) |
+
+La **regla de dependencias** la hace cumplir `tests/unit/arquitectura.test.ts`, una prueba al estilo ArchUnit que corre con `npm run test:unit` (y en CI). Recorre los imports de `src/` y falla con `origen → destino: regla`:
+
+| Origen | No puede importar |
+| :--- | :--- |
+| `nucleo/` | `config/`, `infraestructura/`, `http/`, `features/`, ni paquetes de E/S o de framework (`express`, `mssql`, `redis`, `zod`, `pino`, `nodemailer`, `multer`, `jsonwebtoken`, `argon2`…) |
+| `*.caso.ts` y `compartido/` puro | Lo mismo que `nucleo/`, más los `.endpoint`, `.schema`, `.sp`, `.redis` y `.modulo` |
+| `*.endpoint.ts`, `*.schema.ts` | `infraestructura/`, `.sp`, `.redis`, `mssql` y `redis`. Del caso, solo `import type` |
+| `*.sp.ts`, `*.redis.ts`, `infraestructura/` | `http/`, `.endpoint`, `.schema` y `express` |
+| `http/` | `features/` |
+| `features/<a>/` | `features/<b>/` |
+
+Solo `app.ts`, `server.ts`, `contenedor.ts` y cada `.modulo.ts` (dentro de su feature) importan de todas las capas. `src/modules/` queda fuera de la revisión mientras dura la migración.
+
+Las instancias únicas del proceso (el pool mssql, el cliente Redis, `cache`, `eventos` y `correo`) se crean una vez en `infraestructura/`. Ningún caso de uso las importa: `contenedor.ts` se las pasa como puertos.
 
 ## Flujo de una petición
 
 ```
-Request → helmet/cors → authenticate → authorize(roles) → validate(schema)
-        → controller → service → repository → executeSp → SQL Server (SP)
+Request → helmet/cors → authenticate → authorize(roles) → validate(schema)        ← http/middlewares
+        → <caso>.endpoint (lee la petición) → <caso>.caso (orquesta puertos)
+        → <caso>.sp (adaptador) → executeSp → SQL Server (SP)
         ← respuesta JSON  ←  errorHandler (si algo falla: sqlErrorMapper → código HTTP)
 ```
+
+Cuando una escritura cambia lo que leen otras vistas, el caso de uso avisa por sus puertos *después* de que el SP confirmó. Por ejemplo, cancelar un pedido llama a `cache.invalidar('reportes')` y después a `eventos.publicar(...)`.
 
 **Regla:** el backend no contiene consultas SQL. Todo el acceso a datos pasa por `executeSp`, que solo acepta el nombre del SP y parámetros tipados. Además, el login `shopcart_app` solo tiene permiso `EXECUTE`: aunque alguien intentara ejecutar SQL directo, la base lo rechazaría.
 
@@ -399,12 +440,16 @@ Se usan **Vitest** como runner, **Supertest** para las peticiones HTTP y **Testc
 ```
 Backend/tests/
 ├── unit/                         # Misma estructura que src/: src/x/y.ts se prueba en unit/x/y.test.ts
+│   ├── arquitectura.test.ts      # Regla de dependencias entre capas (la única prueba sin espejo en src/)
 │   ├── config/                   # env: validación de las variables de correo y contraseñas
-│   ├── db/                       # sqlErrorMapper
-│   ├── jobs/                     # liberarReservas.job: sin solapamiento; un error no tumba el proceso
-│   ├── middlewares/              # authenticate, authorize, validate, errorHandler, notFound, idempotencyKey, guestCart
-│   ├── modules/<modulo>/         # <modulo>.service (repositorio simulado con vi.mock) y <modulo>.schemas (zod)
-│   └── shared/                   # cache/, eventos/ y utils/ (paginación, montos, fechas, contraseñas)
+│   ├── nucleo/                   # fechas y montos
+│   ├── infraestructura/          # sqlserver/ (sqlErrorMapper, paginacionSp), redis/ (cache, eventos, failClosed),
+│   │                             # seguridad/ (tokens, contraseñas), correo/ y almacenamiento/
+│   ├── http/                     # middlewares/ (authenticate, authorize, validate, errorHandler, notFound, idempotencyKey,
+│   │                             # guestCart, subirImagen), sse/ (stream, transmitir) y esquemas
+│   ├── features/<feature>/<caso>/  # <caso>.caso (puertos falsos inyectados), <caso>.sp (executeSp con vi.mock), <caso>.schema
+│   ├── modules/<modulo>/         # Módulos sin migrar: <modulo>.service (repositorio con vi.mock) y <modulo>.schemas
+│   └── jobs/                     # liberarReservas.job: sin solapamiento; un error no tumba el proceso
 ├── integration/                  # Endpoints de punta a punta con supertest
 │   ├── auth.test.ts
 │   ├── contrasena.test.ts        # Registro sin contraseña, olvido, verificar y establecer
@@ -436,7 +481,7 @@ Backend/tests/
 
 | Tipo | Qué prueba | Base de datos |
 | :--- | :--- | :--- |
-| Unitarias | Reglas de los servicios (validación y cálculo de cupones, transiciones de estado, armado de respuestas), `sqlErrorMapper` y los middlewares `authorize`, `validate` e `idempotencyKey` | No; los repositorios se simulan |
+| Unitarias | Casos de uso con sus puertos falsos inyectados (`crearCancelarPedido({ pedidos: { cancelar: vi.fn() }, avisos })`, sin `vi.mock` por ruta), adaptadores `.sp` (mapeo de filas y parámetros, con `executeSp` simulado), esquemas zod, `sqlErrorMapper`, los middlewares y la regla de dependencias (`arquitectura.test.ts`). En los módulos sin migrar, los servicios con el repositorio simulado | No; `executeSp` y los repositorios se simulan |
 | Integración | Los criterios de aceptación de punta a punta: petición HTTP → servicio → SP → SQL Server | Sí; SQL Server en Docker con los scripts y datos semilla |
 | Base de datos | Que cada restricción rechace los datos que rompen su regla, aunque no se pase por un SP: FK compuestas, `CHECK`, índices únicos y triggers (58 casos) | Sí; `Database/pruebas/integridad.sql`, que `globalSetup` ejecuta antes de la suite de integración ([detalle](../Database/README.md#pruebas-de-integridad)) |
 

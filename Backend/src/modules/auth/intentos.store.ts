@@ -10,9 +10,9 @@
  * Fail-closed: si Redis falla, las funciones lanzan 503 SERVICIO_NO_DISPONIBLE.
  */
 import { env } from '../../config/env.js';
-import { redis } from '../../config/redis.js';
-import { claves } from '../../shared/cache/claves.js';
-import { enRedis } from './redisFailClosed.js';
+import { redis } from '../../infraestructura/redis/cliente.js';
+import { claves } from '../../infraestructura/redis/claves.js';
+import { enRedis } from '../../infraestructura/redis/failClosed.js';
 
 const VENTANA_SEG = env.LOGIN_BLOQUEO_MIN * 60;
 

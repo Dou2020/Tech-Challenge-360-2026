@@ -1,9 +1,9 @@
-import { cache } from '../../shared/cache/cache.js';
-import { eventos } from '../../shared/eventos/eventos.js';
-import { AppError, type DetalleError } from '../../shared/errors/AppError.js';
-import { CODIGO_POR_THROW } from '../../shared/errors/codigos.js';
-import { aIsoOpcional } from '../../shared/utils/fechas.js';
-import { aMonto } from '../../shared/utils/montos.js';
+import { cache } from '../../infraestructura/redis/cache.js';
+import { eventos } from '../../infraestructura/redis/eventos.js';
+import { AppError, type DetalleError } from '../../nucleo/errores/AppError.js';
+import { CODIGO_POR_THROW } from '../../nucleo/errores/codigos.js';
+import { aIsoOpcional } from '../../nucleo/fechas.js';
+import { aMonto } from '../../nucleo/montos.js';
 import { checkoutRepository } from './checkout.repository.js';
 import type {
   CuponResumen,

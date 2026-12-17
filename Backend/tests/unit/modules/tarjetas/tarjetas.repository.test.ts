@@ -1,10 +1,10 @@
 import sql from 'mssql';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { executeSp } from '../../../../src/db/executeSp.js';
+import { executeSp } from '../../../../src/infraestructura/sqlserver/executeSp.js';
 import { tarjetasRepository } from '../../../../src/modules/tarjetas/tarjetas.repository.js';
 import type { FilaTarjeta } from '../../../../src/modules/tarjetas/tarjetas.types.js';
 
-vi.mock('../../../../src/db/executeSp.js', () => ({ executeSp: vi.fn() }));
+vi.mock('../../../../src/infraestructura/sqlserver/executeSp.js', () => ({ executeSp: vi.fn() }));
 
 const FILA: FilaTarjeta = {
   IDTarjetaGuardada: 7,

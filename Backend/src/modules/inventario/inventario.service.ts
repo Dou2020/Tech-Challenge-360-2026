@@ -1,10 +1,7 @@
-import { aIso, rangoFechas } from '../../shared/utils/fechas.js';
-import { aMonto } from '../../shared/utils/montos.js';
-import {
-  respuestaPaginada,
-  type Paginacion,
-  type RespuestaPaginada,
-} from '../../shared/utils/paginacion.js';
+import { aIso, rangoFechas } from '../../nucleo/fechas.js';
+import { aMonto } from '../../nucleo/montos.js';
+import { respuestaPaginada } from '../../infraestructura/sqlserver/paginacionSp.js';
+import { type Paginacion, type RespuestaPaginada } from '../../nucleo/paginacion.js';
 import { inventarioRepository } from './inventario.repository.js';
 import type {
   DatosAjuste,

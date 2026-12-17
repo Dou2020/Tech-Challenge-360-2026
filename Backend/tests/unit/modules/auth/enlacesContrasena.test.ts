@@ -6,13 +6,13 @@ import {
   enviarEnlaceContrasena,
 } from '../../../../src/modules/auth/enlacesContrasena.js';
 import { tokensContrasenaStore } from '../../../../src/modules/auth/tokensContrasena.store.js';
-import { correo } from '../../../../src/shared/correo/correo.js';
+import { correo } from '../../../../src/infraestructura/correo/correo.js';
 
 vi.mock('../../../../src/modules/auth/tokensContrasena.store.js', () => ({
   tokensContrasenaStore: { emitir: vi.fn() },
   VIGENCIA_TOKEN_MIN: { CREAR: 4320, RESTABLECER: 60 },
 }));
-vi.mock('../../../../src/shared/correo/correo.js', () => ({
+vi.mock('../../../../src/infraestructura/correo/correo.js', () => ({
   correo: { enviarEnSegundoPlano: vi.fn() },
 }));
 

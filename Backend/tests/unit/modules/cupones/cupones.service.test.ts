@@ -6,7 +6,7 @@ import type {
   FilaCupon,
   FilaUsoCupon,
 } from '../../../../src/modules/cupones/cupones.types.js';
-import { AppError } from '../../../../src/shared/errors/AppError.js';
+import { AppError } from '../../../../src/nucleo/errores/AppError.js';
 
 vi.mock('../../../../src/modules/cupones/cupones.repository.js', () => ({
   cuponesRepository: {

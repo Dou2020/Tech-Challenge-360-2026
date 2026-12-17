@@ -11,7 +11,7 @@ import type {
   FilaLineaCarrito,
   ResultadoCarritoSp,
 } from '../../../../src/modules/carrito/carrito.types.js';
-import { AppError } from '../../../../src/shared/errors/AppError.js';
+import { AppError } from '../../../../src/nucleo/errores/AppError.js';
 
 vi.mock('../../../../src/modules/carrito/carrito.repository.js', () => ({
   carritoRepository: {

@@ -6,9 +6,9 @@ import {
   separarDetalleStock,
 } from '../../../../src/modules/checkout/checkout.service.js';
 import type { FilaResumenCheckout } from '../../../../src/modules/checkout/checkout.types.js';
-import { cache } from '../../../../src/shared/cache/cache.js';
-import { eventos } from '../../../../src/shared/eventos/eventos.js';
-import { AppError } from '../../../../src/shared/errors/AppError.js';
+import { cache } from '../../../../src/infraestructura/redis/cache.js';
+import { eventos } from '../../../../src/infraestructura/redis/eventos.js';
+import { AppError } from '../../../../src/nucleo/errores/AppError.js';
 
 vi.mock('../../../../src/modules/checkout/checkout.repository.js', () => ({
   checkoutRepository: {
@@ -18,8 +18,12 @@ vi.mock('../../../../src/modules/checkout/checkout.repository.js', () => ({
     crearPedido: vi.fn(),
   },
 }));
-vi.mock('../../../../src/shared/cache/cache.js', () => ({ cache: { invalidar: vi.fn() } }));
-vi.mock('../../../../src/shared/eventos/eventos.js', () => ({ eventos: { publicar: vi.fn() } }));
+vi.mock('../../../../src/infraestructura/redis/cache.js', () => ({
+  cache: { invalidar: vi.fn() },
+}));
+vi.mock('../../../../src/infraestructura/redis/eventos.js', () => ({
+  eventos: { publicar: vi.fn() },
+}));
 
 const repo = vi.mocked(checkoutRepository);
 const DATOS = {

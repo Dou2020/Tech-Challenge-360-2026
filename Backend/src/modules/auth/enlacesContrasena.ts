@@ -4,8 +4,8 @@
  * (#token=…): no viaja al servidor del frontend ni al túnel, y no sale en el Referer.
  */
 import { env } from '../../config/env.js';
-import { correo } from '../../shared/correo/correo.js';
-import { bienvenida, invitacion, restablecer } from '../../shared/correo/plantillas.js';
+import { correo } from '../../infraestructura/correo/correo.js';
+import { bienvenida, invitacion, restablecer } from '../../infraestructura/correo/plantillas.js';
 import {
   tokensContrasenaStore,
   VIGENCIA_TOKEN_MIN,

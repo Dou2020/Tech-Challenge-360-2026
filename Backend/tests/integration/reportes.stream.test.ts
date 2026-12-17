@@ -5,12 +5,12 @@ import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app.js';
-import { closePool } from '../../src/config/database.js';
+import { closePool } from '../../src/infraestructura/sqlserver/database.js';
 import { env } from '../../src/config/env.js';
-import { closeRedis, connectRedis } from '../../src/config/redis.js';
-import { AUDIENCIA_TOKEN, EMISOR_TOKEN } from '../../src/modules/auth/tokens.js';
-import { cerrarConexionesStream } from '../../src/shared/eventos/stream.js';
-import { eventos } from '../../src/shared/eventos/eventos.js';
+import { closeRedis, connectRedis } from '../../src/infraestructura/redis/cliente.js';
+import { AUDIENCIA_TOKEN, EMISOR_TOKEN } from '../../src/infraestructura/seguridad/tokens.js';
+import { cerrarConexionesStream } from '../../src/http/sse/stream.js';
+import { eventos } from '../../src/infraestructura/redis/eventos.js';
 import { clienteComo, iniciarSesionComo } from '../helpers/auth.js';
 import {
   avanzarPedido,

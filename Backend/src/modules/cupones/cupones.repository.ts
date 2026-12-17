@@ -1,11 +1,10 @@
 import sql from 'mssql';
-import { executeSp, type ParametroSp } from '../../db/executeSp.js';
+import { executeSp, type ParametroSp } from '../../infraestructura/sqlserver/executeSp.js';
 import {
   parametrosPaginacion,
   respuestaPaginada,
-  type Paginacion,
-  type RespuestaPaginada,
-} from '../../shared/utils/paginacion.js';
+} from '../../infraestructura/sqlserver/paginacionSp.js';
+import { type Paginacion, type RespuestaPaginada } from '../../nucleo/paginacion.js';
 import type { DatosCupon, FilaCupon, FilaUsoCupon, FiltrosCupones } from './cupones.types.js';
 
 /*

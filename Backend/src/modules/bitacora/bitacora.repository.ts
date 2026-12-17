@@ -1,6 +1,7 @@
 import sql from 'mssql';
-import { executeSp, type ResultadoSp } from '../../db/executeSp.js';
-import { parametrosPaginacion, type Paginacion } from '../../shared/utils/paginacion.js';
+import { executeSp, type ResultadoSp } from '../../infraestructura/sqlserver/executeSp.js';
+import { parametrosPaginacion } from '../../infraestructura/sqlserver/paginacionSp.js';
+import { type Paginacion } from '../../nucleo/paginacion.js';
 import type { FilaBitacora, FilaModulo, FiltrosBitacoraSp } from './bitacora.types.js';
 
 /** Solo lectura: la bitácora la escriben los SPs, nunca un endpoint. */

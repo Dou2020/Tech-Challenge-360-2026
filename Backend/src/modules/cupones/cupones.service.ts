@@ -1,6 +1,6 @@
-import { aIso } from '../../shared/utils/fechas.js';
-import { aMonto } from '../../shared/utils/montos.js';
-import type { Paginacion, RespuestaPaginada } from '../../shared/utils/paginacion.js';
+import { aIso } from '../../nucleo/fechas.js';
+import { aMonto } from '../../nucleo/montos.js';
+import type { Paginacion, RespuestaPaginada } from '../../nucleo/paginacion.js';
 import { cuponesRepository } from './cupones.repository.js';
 import type {
   Cupon,

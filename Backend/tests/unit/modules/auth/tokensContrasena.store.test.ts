@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { redis, redisDisponible } from '../../../../src/config/redis.js';
+import { redis, redisDisponible } from '../../../../src/infraestructura/redis/cliente.js';
 import { tokensContrasenaStore } from '../../../../src/modules/auth/tokensContrasena.store.js';
 
-vi.mock('../../../../src/config/redis.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/cliente.js', () => ({
   redisDisponible: vi.fn(),
   redis: { eval: vi.fn(), hGetAll: vi.fn() },
 }));

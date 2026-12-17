@@ -8,7 +8,7 @@ import {
   claveReporte,
   reportesService,
 } from '../../../../src/modules/reportes/reportes.service.js';
-import { cache } from '../../../../src/shared/cache/cache.js';
+import { cache } from '../../../../src/infraestructura/redis/cache.js';
 
 vi.mock('../../../../src/modules/reportes/reportes.repository.js', () => ({
   reportesRepository: {
@@ -19,7 +19,7 @@ vi.mock('../../../../src/modules/reportes/reportes.repository.js', () => ({
     carritosAbandonados: vi.fn(),
   },
 }));
-vi.mock('../../../../src/shared/cache/cache.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/cache.js', () => ({
   cache: { claveVersionada: vi.fn(), getOrSet: vi.fn() },
 }));
 

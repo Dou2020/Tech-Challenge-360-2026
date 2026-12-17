@@ -5,7 +5,7 @@ import {
   tipoTarjeta,
   titularTarjeta,
   ultimos4Tarjeta,
-} from '../../shared/utils/esquemas.js';
+} from '../../http/esquemas.js';
 
 /**
  * `idDireccion` (envío a domicilio) e `idSucursal` (retiro en sucursal) son opcionales aquí: el SP

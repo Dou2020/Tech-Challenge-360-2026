@@ -4,7 +4,7 @@ import {
   telefonoObligatorio,
   textoObligatorio,
   textoOpcional,
-} from '../../shared/utils/esquemas.js';
+} from '../../http/esquemas.js';
 
 /** Las longitudes coinciden con los parámetros de SP_Direcciones_Crear y _Actualizar. */
 const MAX_ALIAS = 50;

@@ -1,12 +1,15 @@
-import { cache } from '../../shared/cache/cache.js';
-import { claves } from '../../shared/cache/claves.js';
-import { AppError } from '../../shared/errors/AppError.js';
-import { hashearContrasena, verificarContrasena } from '../../shared/utils/contrasenas.js';
+import { cache } from '../../infraestructura/redis/cache.js';
+import { claves } from '../../infraestructura/redis/claves.js';
+import { AppError } from '../../nucleo/errores/AppError.js';
+import {
+  hashearContrasena,
+  verificarContrasena,
+} from '../../infraestructura/seguridad/contrasenas.js';
 import { authRepository } from '../auth/auth.repository.js';
 import { aUsuario } from '../auth/auth.service.js';
-import { exigirRedis } from '../auth/redisFailClosed.js';
-import { revocacionStore } from '../auth/revocacion.store.js';
-import type { Usuario } from '../auth/auth.types.js';
+import { exigirRedis } from '../../infraestructura/redis/failClosed.js';
+import { revocacionStore } from '../../infraestructura/redis/revocacion.redis.js';
+import type { Usuario } from '../../nucleo/usuario.js';
 import { perfilRepository } from './perfil.repository.js';
 import type { DatosCambioContrasena, DatosPerfil } from './perfil.types.js';
 

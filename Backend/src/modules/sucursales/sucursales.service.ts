@@ -1,11 +1,9 @@
 import { env } from '../../config/env.js';
-import { cache, type ResultadoCache } from '../../shared/cache/cache.js';
-import { aIso } from '../../shared/utils/fechas.js';
-import {
-  respuestaPaginada,
-  type Paginacion,
-  type RespuestaPaginada,
-} from '../../shared/utils/paginacion.js';
+import { cache } from '../../infraestructura/redis/cache.js';
+import { type ResultadoCache } from '../../nucleo/puertos/cache.js';
+import { aIso } from '../../nucleo/fechas.js';
+import { respuestaPaginada } from '../../infraestructura/sqlserver/paginacionSp.js';
+import { type Paginacion, type RespuestaPaginada } from '../../nucleo/paginacion.js';
 import { sucursalesRepository } from './sucursales.repository.js';
 import type {
   DatosSucursal,

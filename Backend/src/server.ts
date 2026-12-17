@@ -1,10 +1,10 @@
 import { createApp } from './app.js';
-import { closePool } from './config/database.js';
+import { closePool } from './infraestructura/sqlserver/database.js';
 import { env } from './config/env.js';
 import { logger } from './config/logger.js';
-import { closeRedis, connectRedis } from './config/redis.js';
-import { eventos } from './shared/eventos/eventos.js';
-import { cerrarConexionesStream } from './shared/eventos/stream.js';
+import { closeRedis, connectRedis } from './infraestructura/redis/cliente.js';
+import { eventos } from './infraestructura/redis/eventos.js';
+import { cerrarConexionesStream } from './http/sse/stream.js';
 import {
   detenerJobLiberarReservas,
   iniciarJobLiberarReservas,

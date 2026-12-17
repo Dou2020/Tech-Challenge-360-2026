@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { authenticate } from '../../middlewares/authenticate.js';
-import { authorize } from '../../middlewares/authorize.js';
-import { validate } from '../../middlewares/validate.js';
+import { authenticate } from '../compat.js';
+import { authorize } from '../../http/middlewares/authorize.js';
+import { validate } from '../../http/middlewares/validate.js';
 import { reportesController as c } from './reportes.controller.js';
 import { carritosQuery, rangoQuery, topProductosQuery, ventasQuery } from './reportes.schemas.js';
 

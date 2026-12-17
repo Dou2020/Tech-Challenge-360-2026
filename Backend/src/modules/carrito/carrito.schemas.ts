@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { esquemaId } from '../../shared/utils/esquemas.js';
+import { esquemaId } from '../../http/esquemas.js';
 
 /** Máximo por línea: el SP además la limita a la existencia disponible. */
 const MAX_CANTIDAD = 1000;

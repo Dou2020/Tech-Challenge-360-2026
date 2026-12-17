@@ -1,16 +1,13 @@
-import { cache } from '../../shared/cache/cache.js';
-import { claves } from '../../shared/cache/claves.js';
-import {
-  respuestaPaginada,
-  type Paginacion,
-  type RespuestaPaginada,
-} from '../../shared/utils/paginacion.js';
-import { AppError } from '../../shared/errors/AppError.js';
+import { cache } from '../../infraestructura/redis/cache.js';
+import { claves } from '../../infraestructura/redis/claves.js';
+import { respuestaPaginada } from '../../infraestructura/sqlserver/paginacionSp.js';
+import { type Paginacion, type RespuestaPaginada } from '../../nucleo/paginacion.js';
+import { AppError } from '../../nucleo/errores/AppError.js';
 import { aUsuario } from '../auth/auth.service.js';
 import { enviarEnlaceContrasena } from '../auth/enlacesContrasena.js';
-import type { Usuario } from '../auth/auth.types.js';
-import { exigirRedis } from '../auth/redisFailClosed.js';
-import { revocacionStore } from '../auth/revocacion.store.js';
+import type { Usuario } from '../../nucleo/usuario.js';
+import { exigirRedis } from '../../infraestructura/redis/failClosed.js';
+import { revocacionStore } from '../../infraestructura/redis/revocacion.redis.js';
 import { usuariosRepository } from './usuarios.repository.js';
 import type {
   DatosUsuarioActualizado,

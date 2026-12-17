@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { enviarEnlaceContrasena } from '../../../../src/modules/auth/enlacesContrasena.js';
-import { exigirRedis } from '../../../../src/modules/auth/redisFailClosed.js';
-import { revocacionStore } from '../../../../src/modules/auth/revocacion.store.js';
+import { exigirRedis } from '../../../../src/infraestructura/redis/failClosed.js';
+import { revocacionStore } from '../../../../src/infraestructura/redis/revocacion.redis.js';
 import { usuariosRepository } from '../../../../src/modules/usuarios/usuarios.repository.js';
 import { usuariosService } from '../../../../src/modules/usuarios/usuarios.service.js';
 import type { FilaUsuarioModificado } from '../../../../src/modules/usuarios/usuarios.types.js';
-import { cache } from '../../../../src/shared/cache/cache.js';
-import { AppError } from '../../../../src/shared/errors/AppError.js';
+import { cache } from '../../../../src/infraestructura/redis/cache.js';
+import { AppError } from '../../../../src/nucleo/errores/AppError.js';
 
 vi.mock('../../../../src/modules/auth/auth.repository.js', () => ({ authRepository: {} }));
 vi.mock('../../../../src/modules/usuarios/usuarios.repository.js', () => ({
@@ -18,14 +18,14 @@ vi.mock('../../../../src/modules/usuarios/usuarios.repository.js', () => ({
     cambiarEstado: vi.fn(),
   },
 }));
-vi.mock('../../../../src/modules/auth/revocacion.store.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/revocacion.redis.js', () => ({
   revocacionStore: { revocarAccesoDelUsuario: vi.fn() },
 }));
-vi.mock('../../../../src/modules/auth/redisFailClosed.js', () => ({ exigirRedis: vi.fn() }));
+vi.mock('../../../../src/infraestructura/redis/failClosed.js', () => ({ exigirRedis: vi.fn() }));
 vi.mock('../../../../src/modules/auth/enlacesContrasena.js', () => ({
   enviarEnlaceContrasena: vi.fn(),
 }));
-vi.mock('../../../../src/shared/cache/cache.js', () => ({ cache: { borrar: vi.fn() } }));
+vi.mock('../../../../src/infraestructura/redis/cache.js', () => ({ cache: { borrar: vi.fn() } }));
 
 const repo = vi.mocked(usuariosRepository);
 const ADMIN = 1;

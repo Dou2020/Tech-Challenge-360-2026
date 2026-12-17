@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { authenticate } from '../../middlewares/authenticate.js';
-import { authorize } from '../../middlewares/authorize.js';
-import { idempotencyKey } from '../../middlewares/idempotencyKey.js';
-import { validate } from '../../middlewares/validate.js';
+import { authenticate } from '../compat.js';
+import { authorize } from '../../http/middlewares/authorize.js';
+import { idempotencyKey } from '../../http/middlewares/idempotencyKey.js';
+import { validate } from '../../http/middlewares/validate.js';
 import { checkoutController as c } from './checkout.controller.js';
 import { iniciarBody, pagarBody, resumenQuery } from './checkout.schemas.js';
 

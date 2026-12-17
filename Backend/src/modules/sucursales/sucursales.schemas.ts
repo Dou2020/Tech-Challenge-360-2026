@@ -6,8 +6,8 @@ import {
   telefonoObligatorio,
   textoObligatorio,
   textoOpcional,
-} from '../../shared/utils/esquemas.js';
-import { camposPaginacion } from '../../shared/utils/paginacion.js';
+} from '../../http/esquemas.js';
+import { camposPaginacion } from '../../http/esquemas.js';
 
 /** Las longitudes coinciden con los parámetros de SP_Sucursales_Crear y _Actualizar. */
 const MAX_NOMBRE = 100;

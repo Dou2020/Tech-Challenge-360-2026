@@ -1,5 +1,5 @@
 import sql from 'mssql';
-import { executeSp } from '../../db/executeSp.js';
+import { executeSp } from '../../infraestructura/sqlserver/executeSp.js';
 import type {
   DatosRegistro,
   FilaCredenciales,

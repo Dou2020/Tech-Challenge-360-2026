@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { direccionesRepository } from '../../../../src/modules/direcciones/direcciones.repository.js';
 import { direccionesService } from '../../../../src/modules/direcciones/direcciones.service.js';
 import type { FilaDireccion } from '../../../../src/modules/direcciones/direcciones.types.js';
-import { AppError } from '../../../../src/shared/errors/AppError.js';
+import { AppError } from '../../../../src/nucleo/errores/AppError.js';
 
 vi.mock('../../../../src/modules/direcciones/direcciones.repository.js', () => ({
   direccionesRepository: {

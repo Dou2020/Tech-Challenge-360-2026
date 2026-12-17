@@ -13,9 +13,9 @@
  */
 import { createHash, randomBytes } from 'node:crypto';
 import { env } from '../../config/env.js';
-import { redis } from '../../config/redis.js';
-import { claves } from '../../shared/cache/claves.js';
-import { enRedis } from './redisFailClosed.js';
+import { redis } from '../../infraestructura/redis/cliente.js';
+import { claves } from '../../infraestructura/redis/claves.js';
+import { enRedis } from '../../infraestructura/redis/failClosed.js';
 
 export type PropositoToken = 'CREAR' | 'RESTABLECER';
 

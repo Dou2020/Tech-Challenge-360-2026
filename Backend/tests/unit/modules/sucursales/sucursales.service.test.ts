@@ -5,8 +5,8 @@ import type {
   DatosSucursal,
   FilaSucursal,
 } from '../../../../src/modules/sucursales/sucursales.types.js';
-import { cache } from '../../../../src/shared/cache/cache.js';
-import { AppError } from '../../../../src/shared/errors/AppError.js';
+import { cache } from '../../../../src/infraestructura/redis/cache.js';
+import { AppError } from '../../../../src/nucleo/errores/AppError.js';
 
 vi.mock('../../../../src/modules/sucursales/sucursales.repository.js', () => ({
   sucursalesRepository: {
@@ -20,7 +20,7 @@ vi.mock('../../../../src/modules/sucursales/sucursales.repository.js', () => ({
   },
 }));
 
-vi.mock('../../../../src/shared/cache/cache.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/cache.js', () => ({
   cache: {
     claveVersionada: vi.fn(async (ns: string, nombre: string) => `shopcart:${ns}:v0:${nombre}`),
     getOrSet: vi.fn(async (_clave: string, _ttl: number, cargar: () => Promise<unknown>) => ({

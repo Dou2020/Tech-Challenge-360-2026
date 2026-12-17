@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { camposPaginacion } from '../../shared/utils/paginacion.js';
+import { camposPaginacion } from '../../http/esquemas.js';
 
 /** Los reportes agrupan por día local: solo aceptan `YYYY-MM-DD` (sin hora ni zona). */
 const diaReporte = z.preprocess(

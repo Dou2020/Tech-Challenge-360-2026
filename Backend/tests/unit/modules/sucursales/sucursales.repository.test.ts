@@ -1,13 +1,13 @@
 import sql from 'mssql';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { executeSp } from '../../../../src/db/executeSp.js';
+import { executeSp } from '../../../../src/infraestructura/sqlserver/executeSp.js';
 import { sucursalesRepository } from '../../../../src/modules/sucursales/sucursales.repository.js';
 import type {
   DatosSucursal,
   FilaSucursal,
 } from '../../../../src/modules/sucursales/sucursales.types.js';
 
-vi.mock('../../../../src/db/executeSp.js', () => ({ executeSp: vi.fn() }));
+vi.mock('../../../../src/infraestructura/sqlserver/executeSp.js', () => ({ executeSp: vi.fn() }));
 
 const FILA = { IDSucursal: 3 } as FilaSucursal;
 

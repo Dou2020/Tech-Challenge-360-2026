@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import { authenticate } from '../../middlewares/authenticate.js';
-import { authorize } from '../../middlewares/authorize.js';
-import { subirImagen } from '../../middlewares/subirImagen.js';
-import { validate } from '../../middlewares/validate.js';
-import { paramsId } from '../../shared/utils/esquemas.js';
+import { authenticate } from '../compat.js';
+import { authorize } from '../../http/middlewares/authorize.js';
+import { subirImagen } from '../../http/middlewares/subirImagen.js';
+import { validate } from '../../http/middlewares/validate.js';
+import { paramsId } from '../../http/esquemas.js';
 import { catalogoController as c } from './catalogo.controller.js';
 import {
   actualizarVarianteBody,

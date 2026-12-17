@@ -13,9 +13,9 @@ import type {
   FilaVariante,
   ResultSetsProducto,
 } from '../../../../src/modules/catalogo/catalogo.types.js';
-import { imagenes } from '../../../../src/shared/almacenamiento/imagenes.js';
-import { cache } from '../../../../src/shared/cache/cache.js';
-import { AppError } from '../../../../src/shared/errors/AppError.js';
+import { imagenes } from '../../../../src/infraestructura/almacenamiento/imagenes.js';
+import { cache } from '../../../../src/infraestructura/redis/cache.js';
+import { AppError } from '../../../../src/nucleo/errores/AppError.js';
 
 vi.mock('../../../../src/modules/catalogo/catalogo.repository.js', () => ({
   catalogoRepository: {
@@ -38,11 +38,11 @@ vi.mock('../../../../src/modules/catalogo/catalogo.repository.js', () => ({
     listarAtributos: vi.fn(),
   },
 }));
-vi.mock('../../../../src/shared/almacenamiento/imagenes.js', () => ({
+vi.mock('../../../../src/infraestructura/almacenamiento/imagenes.js', () => ({
   imagenes: { guardar: vi.fn(), borrar: vi.fn() },
 }));
 // Caché sin Redis: siempre carga de la base y lo informa como MISS.
-vi.mock('../../../../src/shared/cache/cache.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/cache.js', () => ({
   cache: {
     getOrSet: vi.fn(async (_clave: string, _ttl: number, cargar: () => Promise<unknown>) => ({
       valor: await cargar(),

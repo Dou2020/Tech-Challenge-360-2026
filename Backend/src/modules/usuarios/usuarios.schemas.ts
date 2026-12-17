@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { booleanoQuery, filtroTexto, paramsId } from '../../shared/utils/esquemas.js';
-import { camposPaginacion } from '../../shared/utils/paginacion.js';
+import { booleanoQuery, filtroTexto, paramsId } from '../../http/esquemas.js';
+import { camposPaginacion } from '../../http/esquemas.js';
 import { correo, telefono, texto } from '../auth/auth.schemas.js';
-import { ROLES } from '../auth/auth.types.js';
+import { ROLES } from '../../nucleo/usuario.js';
 
 const MENSAJE_ROL = `Debe ser uno de: ${ROLES.join(', ')}.`;
 

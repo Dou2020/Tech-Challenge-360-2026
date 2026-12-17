@@ -1,10 +1,5 @@
 import { z } from 'zod';
-import {
-  marcaTarjeta,
-  tipoTarjeta,
-  titularTarjeta,
-  ultimos4Tarjeta,
-} from '../../shared/utils/esquemas.js';
+import { marcaTarjeta, tipoTarjeta, titularTarjeta, ultimos4Tarjeta } from '../../http/esquemas.js';
 
 /** POST /api/tarjetas. Sin vencimiento ni CVV: no se piden ni se guardan. */
 export const tarjetaBody = z.object({

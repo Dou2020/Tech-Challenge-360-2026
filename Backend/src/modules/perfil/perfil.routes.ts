@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { authenticate } from '../../middlewares/authenticate.js';
-import { validate } from '../../middlewares/validate.js';
+import { authenticate } from '../compat.js';
+import { validate } from '../../http/middlewares/validate.js';
 import { perfilController as c } from './perfil.controller.js';
 import { cambioContrasenaBody, perfilBody } from './perfil.schemas.js';
 

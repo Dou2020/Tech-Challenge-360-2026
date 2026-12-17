@@ -3,24 +3,24 @@ import { authRepository } from '../../../../src/modules/auth/auth.repository.js'
 import { authService } from '../../../../src/modules/auth/auth.service.js';
 import type { FilaCredenciales, FilaUsuario } from '../../../../src/modules/auth/auth.types.js';
 import { intentosStore } from '../../../../src/modules/auth/intentos.store.js';
-import { exigirRedis } from '../../../../src/modules/auth/redisFailClosed.js';
-import { revocacionStore } from '../../../../src/modules/auth/revocacion.store.js';
-import { sesionesStore } from '../../../../src/modules/auth/sesiones.store.js';
+import { exigirRedis } from '../../../../src/infraestructura/redis/failClosed.js';
+import { revocacionStore } from '../../../../src/infraestructura/redis/revocacion.redis.js';
+import { sesionesStore } from '../../../../src/infraestructura/redis/sesiones.redis.js';
 import {
   firmarAccessToken,
   generarRefreshToken,
   verificarAccessToken,
-} from '../../../../src/modules/auth/tokens.js';
+} from '../../../../src/infraestructura/seguridad/tokens.js';
 import { enviarEnlaceContrasena } from '../../../../src/modules/auth/enlacesContrasena.js';
 import { tokensContrasenaStore } from '../../../../src/modules/auth/tokensContrasena.store.js';
-import { cache } from '../../../../src/shared/cache/cache.js';
-import { correo as correoSaliente } from '../../../../src/shared/correo/correo.js';
-import { AppError } from '../../../../src/shared/errors/AppError.js';
+import { cache } from '../../../../src/infraestructura/redis/cache.js';
+import { correo as correoSaliente } from '../../../../src/infraestructura/correo/correo.js';
+import { AppError } from '../../../../src/nucleo/errores/AppError.js';
 import {
   hashearContrasena,
   verificarContraHashFicticio,
   verificarContrasena,
-} from '../../../../src/shared/utils/contrasenas.js';
+} from '../../../../src/infraestructura/seguridad/contrasenas.js';
 
 vi.mock('../../../../src/modules/auth/auth.repository.js', () => ({
   authRepository: {
@@ -37,26 +37,26 @@ vi.mock('../../../../src/modules/auth/enlacesContrasena.js', () => ({
 vi.mock('../../../../src/modules/auth/tokensContrasena.store.js', () => ({
   tokensContrasenaStore: { consultar: vi.fn(), canjear: vi.fn() },
 }));
-vi.mock('../../../../src/shared/correo/correo.js', () => ({
+vi.mock('../../../../src/infraestructura/correo/correo.js', () => ({
   correo: { enviarEnSegundoPlano: vi.fn() },
 }));
-vi.mock('../../../../src/modules/auth/sesiones.store.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/sesiones.redis.js', () => ({
   sesionesStore: { crear: vi.fn(), obtener: vi.fn(), rotar: vi.fn(), revocarFamilia: vi.fn() },
 }));
-vi.mock('../../../../src/modules/auth/revocacion.store.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/revocacion.redis.js', () => ({
   revocacionStore: { revocarAccessToken: vi.fn(), revocarAccesoDelUsuario: vi.fn() },
 }));
 vi.mock('../../../../src/modules/auth/intentos.store.js', () => ({
   intentosStore: { segundosBloqueo: vi.fn(), registrarFallo: vi.fn(), limpiar: vi.fn() },
 }));
-vi.mock('../../../../src/modules/auth/redisFailClosed.js', () => ({ exigirRedis: vi.fn() }));
-vi.mock('../../../../src/shared/utils/contrasenas.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/failClosed.js', () => ({ exigirRedis: vi.fn() }));
+vi.mock('../../../../src/infraestructura/seguridad/contrasenas.js', () => ({
   hashearContrasena: vi.fn(),
   verificarContrasena: vi.fn(),
   verificarContraHashFicticio: vi.fn(),
 }));
 // Caché sin Redis: siempre carga de la base y lo informa como MISS.
-vi.mock('../../../../src/shared/cache/cache.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/cache.js', () => ({
   cache: {
     getOrSet: vi.fn(async (_clave: string, _ttl: number, cargar: () => Promise<unknown>) => ({
       valor: await cargar(),

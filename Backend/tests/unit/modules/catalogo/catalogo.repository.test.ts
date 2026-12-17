@@ -1,10 +1,10 @@
 import sql from 'mssql';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { executeSp } from '../../../../src/db/executeSp.js';
+import { executeSp } from '../../../../src/infraestructura/sqlserver/executeSp.js';
 import { catalogoRepository } from '../../../../src/modules/catalogo/catalogo.repository.js';
 import type { FilaImagen, FilaProducto } from '../../../../src/modules/catalogo/catalogo.types.js';
 
-vi.mock('../../../../src/db/executeSp.js', () => ({ executeSp: vi.fn() }));
+vi.mock('../../../../src/infraestructura/sqlserver/executeSp.js', () => ({ executeSp: vi.fn() }));
 
 const PRODUCTO = { IDProducto: 7 } as FilaProducto;
 const IMAGEN = { IDProductoImagen: 3 } as FilaImagen;

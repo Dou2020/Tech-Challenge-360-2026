@@ -4,13 +4,13 @@ import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app.js';
-import { closePool } from '../../src/config/database.js';
+import { closePool } from '../../src/infraestructura/sqlserver/database.js';
 import { env } from '../../src/config/env.js';
-import { closeRedis, connectRedis, redis } from '../../src/config/redis.js';
-import { errorHandler } from '../../src/middlewares/errorHandler.js';
-import { crearLimitador } from '../../src/middlewares/rateLimit.js';
-import { AUDIENCIA_TOKEN, EMISOR_TOKEN } from '../../src/modules/auth/tokens.js';
-import { claves } from '../../src/shared/cache/claves.js';
+import { closeRedis, connectRedis, redis } from '../../src/infraestructura/redis/cliente.js';
+import { errorHandler } from '../../src/http/middlewares/errorHandler.js';
+import { crearLimitador } from '../../src/http/middlewares/rateLimit.js';
+import { AUDIENCIA_TOKEN, EMISOR_TOKEN } from '../../src/infraestructura/seguridad/tokens.js';
+import { claves } from '../../src/infraestructura/redis/claves.js';
 import {
   USUARIOS_SEMILLA,
   bandeja,

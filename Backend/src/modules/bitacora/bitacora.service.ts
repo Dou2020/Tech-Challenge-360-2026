@@ -1,9 +1,6 @@
-import { rangoFechas, aIso } from '../../shared/utils/fechas.js';
-import {
-  respuestaPaginada,
-  type Paginacion,
-  type RespuestaPaginada,
-} from '../../shared/utils/paginacion.js';
+import { rangoFechas, aIso } from '../../nucleo/fechas.js';
+import { respuestaPaginada } from '../../infraestructura/sqlserver/paginacionSp.js';
+import { type Paginacion, type RespuestaPaginada } from '../../nucleo/paginacion.js';
 import { bitacoraRepository } from './bitacora.repository.js';
 import type {
   EntradaBitacora,

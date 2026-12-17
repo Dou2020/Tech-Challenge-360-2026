@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { exigirRedis } from '../../../../src/modules/auth/redisFailClosed.js';
-import { revocacionStore } from '../../../../src/modules/auth/revocacion.store.js';
+import { exigirRedis } from '../../../../src/infraestructura/redis/failClosed.js';
+import { revocacionStore } from '../../../../src/infraestructura/redis/revocacion.redis.js';
 import { perfilRepository } from '../../../../src/modules/perfil/perfil.repository.js';
 import { perfilService } from '../../../../src/modules/perfil/perfil.service.js';
-import { cache } from '../../../../src/shared/cache/cache.js';
-import { AppError } from '../../../../src/shared/errors/AppError.js';
+import { cache } from '../../../../src/infraestructura/redis/cache.js';
+import { AppError } from '../../../../src/nucleo/errores/AppError.js';
 import {
   hashearContrasena,
   verificarContrasena,
-} from '../../../../src/shared/utils/contrasenas.js';
+} from '../../../../src/infraestructura/seguridad/contrasenas.js';
 
 vi.mock('../../../../src/modules/auth/auth.repository.js', () => ({ authRepository: {} }));
 vi.mock('../../../../src/modules/perfil/perfil.repository.js', () => ({
@@ -18,15 +18,15 @@ vi.mock('../../../../src/modules/perfil/perfil.repository.js', () => ({
     cambiarContrasena: vi.fn(),
   },
 }));
-vi.mock('../../../../src/modules/auth/revocacion.store.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/revocacion.redis.js', () => ({
   revocacionStore: { revocarAccesoDelUsuario: vi.fn() },
 }));
-vi.mock('../../../../src/modules/auth/redisFailClosed.js', () => ({ exigirRedis: vi.fn() }));
-vi.mock('../../../../src/shared/utils/contrasenas.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/failClosed.js', () => ({ exigirRedis: vi.fn() }));
+vi.mock('../../../../src/infraestructura/seguridad/contrasenas.js', () => ({
   hashearContrasena: vi.fn(),
   verificarContrasena: vi.fn(),
 }));
-vi.mock('../../../../src/shared/cache/cache.js', () => ({ cache: { borrar: vi.fn() } }));
+vi.mock('../../../../src/infraestructura/redis/cache.js', () => ({ cache: { borrar: vi.fn() } }));
 
 const repo = vi.mocked(perfilRepository);
 const ID = 7;

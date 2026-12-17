@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { configuracionRepository } from '../../../../src/modules/configuracion/configuracion.repository.js';
 import { configuracionService } from '../../../../src/modules/configuracion/configuracion.service.js';
-import { cache } from '../../../../src/shared/cache/cache.js';
+import { cache } from '../../../../src/infraestructura/redis/cache.js';
 
 vi.mock('../../../../src/modules/configuracion/configuracion.repository.js', () => ({
   configuracionRepository: { listar: vi.fn(), actualizar: vi.fn() },
 }));
-vi.mock('../../../../src/shared/cache/cache.js', () => ({
+vi.mock('../../../../src/infraestructura/redis/cache.js', () => ({
   cache: {
     getOrSet: vi.fn(async (_c: string, _t: number, cargar: () => Promise<unknown>) => ({
       valor: await cargar(),
