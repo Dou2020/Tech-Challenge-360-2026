@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Capas del backend, versión 1: «cancelar pedido»",
+    "locale": "es",
+    "output": "backend-capas.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "entrada"
+        },
+        "frontend": {
+          "label": "presentación"
+        },
+        "security": {
+          "label": "guardas y errores"
+        },
+        "backend": {
+          "label": "negocio y acceso a datos"
+        },
+        "database": {
+          "label": "datos y servicios"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "peticion",
+      "type": "external",
+      "label": "Petición HTTP",
+      "sublabel": "POST …/pedidos/:id/cancelar",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "routes",
+      "type": "frontend",
+      "label": "Rutas",
+      "sublabel": "pedidos.routes.ts",
+      "pos": [
+        300,
+        60
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "icon": "gateway"
+    },
+    {
+      "id": "guardas",
+      "type": "security",
+      "label": "middlewares/",
+      "sublabel": "authenticate, authorize, validate",
+      "pos": [
+        576,
+        60
+      ],
+      "size": [
+        204,
+        62
+      ]
+    },
+    {
+      "id": "controller",
+      "type": "frontend",
+      "label": "Controlador",
+      "sublabel": "pedidos.controller.ts",
+      "pos": [
+        300,
+        200
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "service",
+      "type": "backend",
+      "label": "Servicio",
+      "sublabel": "pedidos.service.ts",
+      "pos": [
+        300,
+        340
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "repository",
+      "type": "backend",
+      "label": "Repositorio",
+      "sublabel": "pedidos.repository.ts",
+      "pos": [
+        300,
+        480
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "job",
+      "type": "backend",
+      "label": "Job de reservas",
+      "sublabel": "usa inventario.service",
+      "pos": [
+        40,
+        340
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "icon": "clock"
+    },
+    {
+      "id": "comun",
+      "type": "backend",
+      "label": "shared/",
+      "sublabel": "cache y eventos",
+      "pos": [
+        576,
+        340
+      ],
+      "size": [
+        204,
+        62
+      ]
+    },
+    {
+      "id": "ejecuta",
+      "type": "backend",
+      "label": "db/executeSp.ts",
+      "sublabel": "único acceso a la base",
+      "pos": [
+        576,
+        480
+      ],
+      "size": [
+        204,
+        62
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "caché, sesiones y pub/sub",
+      "pos": [
+        860,
+        340
+      ],
+      "size": [
+        172,
+        62
+      ]
+    },
+    {
+      "id": "base",
+      "type": "database",
+      "label": "SQL Server",
+      "sublabel": "SP_Pedidos_Cancelar",
+      "pos": [
+        860,
+        480
+      ],
+      "size": [
+        172,
+        62
+      ]
+    },
+    {
+      "id": "errores",
+      "type": "security",
+      "label": "errorHandler",
+      "sublabel": "código HTTP y JSON del error",
+      "pos": [
+        576,
+        620
+      ],
+      "size": [
+        204,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "modules/pedidos/",
+      "wraps": [
+        "routes",
+        "controller",
+        "service",
+        "repository"
+      ],
+      "pad": 22
+    }
+  ],
+  "connections": [
+    {
+      "id": "peticion-routes",
+      "from": "peticion",
+      "to": "routes",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "routes-guardas",
+      "from": "routes",
+      "to": "guardas",
+      "label": "declara",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "guardas-controller",
+      "from": "guardas",
+      "to": "controller",
+      "label": "petición válida",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "controller-service",
+      "from": "controller",
+      "to": "service",
+      "label": "argumentos",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "service-repository",
+      "from": "service",
+      "to": "repository",
+      "label": "datos",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "repository-ejecuta",
+      "from": "repository",
+      "to": "ejecuta",
+      "label": "parámetros",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "ejecuta-base",
+      "from": "ejecuta",
+      "to": "base",
+      "label": "EXEC",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "service-comun",
+      "from": "service",
+      "to": "comun",
+      "label": "al terminar",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "comun-redis",
+      "from": "comun",
+      "to": "redis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "job-service",
+      "from": "job",
+      "to": "service",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "ejecuta-errores",
+      "from": "ejecuta",
+      "to": "errores",
+      "label": "THROW 50xxx",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Cada módulo repite las capas",
+      "items": [
+        "routes, controller, service y repository",
+        "schemas (zod) y types aparte",
+        "auth suma stores de Redis y tokens"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Dónde vive cada regla",
+      "items": [
+        "Servicio: reglas y orquestación",
+        "Stored procedure: transacción y bloqueos",
+        "Controlador y rutas: solo HTTP"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Dependencias directas",
+      "items": [
+        "El servicio importa su repositorio",
+        "No hay interfaces entre capas",
+        "La versión 2 las agrega como puertos"
+      ]
+    }
+  ]
+}

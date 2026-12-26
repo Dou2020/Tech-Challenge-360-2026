@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Los 16 módulos del backend, versión 1",
+    "locale": "es",
+    "output": "backend-modulos.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "security": {
+          "label": "módulo del que dependen otros"
+        },
+        "backend": {
+          "label": "módulo de negocio"
+        },
+        "external": {
+          "label": "fuera de modules/"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "authenticate",
+      "type": "external",
+      "label": "authenticate",
+      "sublabel": "middlewares/",
+      "pos": [
+        40,
+        50
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "stream",
+      "type": "external",
+      "label": "stream (SSE)",
+      "sublabel": "shared/eventos/",
+      "pos": [
+        244,
+        50
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "job",
+      "type": "external",
+      "label": "liberarReservas",
+      "sublabel": "jobs/",
+      "pos": [
+        688,
+        50
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "auth",
+      "sublabel": "8 endpoints · 4 SP",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        384,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "perfil",
+      "type": "backend",
+      "label": "perfil",
+      "sublabel": "3 endpoints · 3 SP",
+      "pos": [
+        40,
+        310
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "usuarios",
+      "type": "backend",
+      "label": "usuarios",
+      "sublabel": "6 endpoints · 4 SP",
+      "pos": [
+        244,
+        310
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "catalogo",
+      "type": "backend",
+      "label": "catalogo",
+      "sublabel": "27 endpoints · 26 SP",
+      "pos": [
+        484,
+        200
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "inventario",
+      "type": "backend",
+      "label": "inventario",
+      "sublabel": "5 endpoints · 6 SP",
+      "pos": [
+        688,
+        200
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "sucursales",
+      "type": "backend",
+      "label": "sucursales",
+      "sublabel": "7 endpoints · 7 SP",
+      "pos": [
+        484,
+        310
+      ],
+      "size": [
+        384,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "carrito",
+      "type": "backend",
+      "label": "carrito",
+      "sublabel": "8 endpoints · 8 SP",
+      "pos": [
+        40,
+        440
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "cupones",
+      "type": "backend",
+      "label": "cupones",
+      "sublabel": "7 endpoints · 7 SP",
+      "pos": [
+        244,
+        440
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "checkout",
+      "type": "backend",
+      "label": "checkout",
+      "sublabel": "4 endpoints · 4 SP",
+      "pos": [
+        40,
+        516
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "pedidos",
+      "type": "backend",
+      "label": "pedidos",
+      "sublabel": "9 endpoints · 8 SP",
+      "pos": [
+        244,
+        516
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "reportes",
+      "type": "backend",
+      "label": "reportes",
+      "sublabel": "6 endpoints · 5 SP",
+      "pos": [
+        484,
+        440
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "bitacora",
+      "type": "backend",
+      "label": "bitacora",
+      "sublabel": "2 endpoints · 2 SP",
+      "pos": [
+        688,
+        440
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "configuracion",
+      "type": "backend",
+      "label": "configuracion",
+      "sublabel": "2 endpoints · 2 SP",
+      "pos": [
+        484,
+        516
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "sistema",
+      "type": "backend",
+      "label": "sistema",
+      "sublabel": "1 endpoint · 1 SP",
+      "pos": [
+        688,
+        516
+      ],
+      "size": [
+        180,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "direcciones",
+      "type": "backend",
+      "label": "direcciones",
+      "sublabel": "5 endpoints · 5 SP",
+      "pos": [
+        40,
+        646
+      ],
+      "size": [
+        384,
+        56
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "tarjetas",
+      "type": "backend",
+      "label": "tarjetas",
+      "sublabel": "4 endpoints · 4 SP",
+      "pos": [
+        484,
+        646
+      ],
+      "size": [
+        384,
+        56
+      ],
+      "icon": "none"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Identidad",
+      "wraps": [
+        "auth",
+        "perfil",
+        "usuarios"
+      ],
+      "pad": 16
+    },
+    {
+      "kind": "region",
+      "label": "Catálogo y existencias",
+      "wraps": [
+        "catalogo",
+        "inventario",
+        "sucursales"
+      ],
+      "pad": 16
+    },
+    {
+      "kind": "region",
+      "label": "Venta",
+      "wraps": [
+        "carrito",
+        "cupones",
+        "checkout",
+        "pedidos"
+      ],
+      "pad": 16
+    },
+    {
+      "kind": "region",
+      "label": "Administración",
+      "wraps": [
+        "reportes",
+        "bitacora",
+        "configuracion",
+        "sistema"
+      ],
+      "pad": 16
+    },
+    {
+      "kind": "region",
+      "label": "Cuenta del cliente",
+      "wraps": [
+        "direcciones",
+        "tarjetas"
+      ],
+      "pad": 16
+    }
+  ],
+  "connections": [
+    {
+      "id": "authenticate-auth",
+      "from": "authenticate",
+      "to": "auth",
+      "label": "tokens",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "stream-auth",
+      "from": "stream",
+      "to": "auth",
+      "label": "revocación",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "job-inventario",
+      "from": "job",
+      "to": "inventario",
+      "label": "cada 60 s",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "perfil-auth",
+      "from": "perfil",
+      "to": "auth",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "usuarios-auth",
+      "from": "usuarios",
+      "to": "auth",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Módulos independientes",
+      "items": [
+        "Trece módulos no importan ni son importados por otro",
+        "Solo perfil y usuarios dependen de auth"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Código común que depende de un módulo",
+      "items": [
+        "authenticate y stream importan de modules/auth",
+        "La versión 2 lo invierte con puertos"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Relación indirecta",
+      "items": [
+        "Pedidos, checkout, catálogo y configuración invalidan la caché de reportes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Autenticación y sesiones",
+    "locale": "es",
+    "output": "autenticacion.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "emphasis": {
+          "label": "paso principal"
+        },
+        "default": {
+          "label": "consulta o escritura"
+        },
+        "return": {
+          "label": "respuesta"
+        },
+        "dashed": {
+          "label": "aviso, sin esperar"
+        },
+        "security": {
+          "label": "guarda o rechazo"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "nav",
+      "type": "external",
+      "label": "Navegador",
+      "sublabel": "access solo en memoria",
+      "icon": "person"
+    },
+    {
+      "id": "mw",
+      "type": "security",
+      "label": "authenticate",
+      "sublabel": "middleware"
+    },
+    {
+      "id": "auth",
+      "type": "backend",
+      "label": "auth.service",
+      "sublabel": "login, refresh, logout"
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "sesiones y revocación"
+    },
+    {
+      "id": "sql",
+      "type": "database",
+      "label": "SQL Server",
+      "sublabel": "usuarios"
+    }
+  ],
+  "segments": [
+    {
+      "from": 158,
+      "to": 412,
+      "label": "1. Iniciar sesión"
+    },
+    {
+      "from": 438,
+      "to": 572,
+      "label": "2. Usar la API"
+    },
+    {
+      "from": 598,
+      "to": 732,
+      "label": "3. Renovar: el refresh rota en cada uso"
+    },
+    {
+      "from": 758,
+      "to": 862,
+      "label": "4. Reutilizar un refresh ya rotado"
+    },
+    {
+      "from": 888,
+      "to": 992,
+      "label": "5. Cerrar sesión"
+    },
+    {
+      "from": 1018,
+      "to": 1092,
+      "label": "6. Si Redis no responde"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "nav",
+      "to": "auth",
+      "y": 186,
+      "label": "POST /auth/login",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m2",
+      "from": "auth",
+      "to": "redis",
+      "y": 216,
+      "label": "¿correo bloqueado?",
+      "variant": "security"
+    },
+    {
+      "id": "m3",
+      "from": "auth",
+      "to": "sql",
+      "y": 246,
+      "label": "SP_Auth_ObtenerUsuarioPorCorreo",
+      "variant": "default"
+    },
+    {
+      "id": "m4",
+      "from": "sql",
+      "to": "auth",
+      "y": 276,
+      "label": "hash argon2id, rol y estado",
+      "variant": "return"
+    },
+    {
+      "id": "m5",
+      "from": "auth",
+      "to": "redis",
+      "y": 306,
+      "label": "fallo: suma 1 intento",
+      "variant": "security"
+    },
+    {
+      "id": "m6",
+      "from": "auth",
+      "to": "nav",
+      "y": 336,
+      "label": "401, o 429 al quinto fallo",
+      "variant": "security"
+    },
+    {
+      "id": "m7",
+      "from": "auth",
+      "to": "redis",
+      "y": 366,
+      "label": "correcto: crea la sesión, 7 días",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m8",
+      "from": "auth",
+      "to": "nav",
+      "y": 396,
+      "label": "200: access de 15 min y cookie",
+      "variant": "return"
+    },
+    {
+      "id": "m9",
+      "from": "nav",
+      "to": "mw",
+      "y": 466,
+      "label": "Authorization: Bearer",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m10",
+      "from": "mw",
+      "to": "redis",
+      "y": 496,
+      "label": "jti, sesión y revocado-desde",
+      "variant": "security"
+    },
+    {
+      "id": "m11",
+      "from": "redis",
+      "to": "mw",
+      "y": 526,
+      "label": "vigente: sigue a la ruta",
+      "variant": "return"
+    },
+    {
+      "id": "m12",
+      "from": "mw",
+      "to": "nav",
+      "y": 556,
+      "label": "401 si venció o se revocó",
+      "variant": "security"
+    },
+    {
+      "id": "m13",
+      "from": "nav",
+      "to": "auth",
+      "y": 626,
+      "label": "POST /auth/refresh (cookie)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m14",
+      "from": "auth",
+      "to": "sql",
+      "y": 656,
+      "label": "rol y estado, si no están en caché",
+      "variant": "default"
+    },
+    {
+      "id": "m15",
+      "from": "auth",
+      "to": "redis",
+      "y": 686,
+      "label": "script Lua: cambia el token",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m16",
+      "from": "auth",
+      "to": "nav",
+      "y": 716,
+      "label": "200: access y cookie nuevos",
+      "variant": "return"
+    },
+    {
+      "id": "m17",
+      "from": "nav",
+      "to": "auth",
+      "y": 786,
+      "label": "refresh anterior",
+      "variant": "security"
+    },
+    {
+      "id": "m18",
+      "from": "auth",
+      "to": "redis",
+      "y": 816,
+      "label": "Lua: borra la sesión completa",
+      "variant": "security"
+    },
+    {
+      "id": "m19",
+      "from": "auth",
+      "to": "nav",
+      "y": 846,
+      "label": "401 REFRESH_INVALIDO",
+      "variant": "security"
+    },
+    {
+      "id": "m20",
+      "from": "nav",
+      "to": "auth",
+      "y": 916,
+      "label": "POST /auth/logout",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m21",
+      "from": "auth",
+      "to": "redis",
+      "y": 946,
+      "label": "revoca el jti y borra la sesión",
+      "variant": "default"
+    },
+    {
+      "id": "m22",
+      "from": "auth",
+      "to": "nav",
+      "y": 976,
+      "label": "204 y borra la cookie",
+      "variant": "return"
+    },
+    {
+      "id": "m23",
+      "from": "mw",
+      "to": "redis",
+      "y": 1046,
+      "label": "no se puede comprobar",
+      "variant": "security"
+    },
+    {
+      "id": "m24",
+      "from": "mw",
+      "to": "nav",
+      "y": 1076,
+      "label": "503 SERVICIO_NO_DISPONIBLE",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Si Redis cae",
+      "items": [
+        "Login, refresh, logout y toda ruta autenticada responden 503",
+        "No se acepta un token cuya revocación no se pudo comprobar"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "El refresh token",
+      "items": [
+        "Cookie httpOnly con Path=/api/auth",
+        "Redis guarda su SHA-256, no el token"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Corte inmediato",
+      "items": [
+        "Desactivar un usuario o cambiar su rol termina todas sus sesiones",
+        "Cambiar la contraseña conserva solo la sesión actual"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de ShopCart",
+    "locale": "es",
+    "output": "arquitectura.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "fuera de la aplicación"
+        },
+        "cloud": {
+          "label": "publicación"
+        },
+        "frontend": {
+          "label": "frontend"
+        },
+        "backend": {
+          "label": "backend"
+        },
+        "database": {
+          "label": "datos"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "navegador",
+      "type": "external",
+      "label": "Navegador",
+      "sublabel": "cliente, operador, administrador",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        220,
+        62
+      ]
+    },
+    {
+      "id": "tunel",
+      "type": "cloud",
+      "label": "Túnel de Cloudflare",
+      "sublabel": "cloudflared en el host",
+      "pos": [
+        420,
+        40
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "nginx",
+      "type": "frontend",
+      "label": "frontend (nginx)",
+      "sublabel": "SPA de React · puerto 80",
+      "pos": [
+        52,
+        220
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API Express",
+      "sublabel": "Node 24 · puerto 4000",
+      "pos": [
+        420,
+        220
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "job",
+      "type": "backend",
+      "label": "Job de reservas",
+      "sublabel": "cada 60 segundos",
+      "pos": [
+        680,
+        220
+      ],
+      "size": [
+        170,
+        62
+      ],
+      "icon": "clock"
+    },
+    {
+      "id": "correo",
+      "type": "external",
+      "label": "SMTP (Mailpit)",
+      "sublabel": "enlaces de contraseña",
+      "pos": [
+        40,
+        410
+      ],
+      "size": [
+        176,
+        62
+      ],
+      "icon": "mail"
+    },
+    {
+      "id": "imagenes",
+      "type": "database",
+      "label": "Volumen imagenes",
+      "sublabel": "fotos de producto",
+      "pos": [
+        240,
+        410
+      ],
+      "size": [
+        170,
+        62
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis 7.4",
+      "sublabel": "sesiones, caché, avisos",
+      "pos": [
+        434,
+        410
+      ],
+      "size": [
+        176,
+        62
+      ]
+    },
+    {
+      "id": "sql",
+      "type": "database",
+      "label": "SQL Server",
+      "sublabel": "30 tablas · 103 SP",
+      "pos": [
+        680,
+        410
+      ],
+      "size": [
+        170,
+        62
+      ]
+    },
+    {
+      "id": "dbinit",
+      "type": "backend",
+      "label": "db-init",
+      "sublabel": "scripts SQL, y termina",
+      "pos": [
+        680,
+        540
+      ],
+      "size": [
+        170,
+        62
+      ],
+      "icon": "terminal"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Docker Compose",
+      "wraps": [
+        "nginx",
+        "api",
+        "job",
+        "correo",
+        "imagenes",
+        "redis",
+        "sql",
+        "dbinit"
+      ],
+      "pad": 34
+    },
+    {
+      "kind": "security-group",
+      "label": "contenedor backend",
+      "wraps": [
+        "api",
+        "job"
+      ],
+      "pad": 16
+    }
+  ],
+  "connections": [
+    {
+      "id": "navegador-tunel",
+      "from": "navegador",
+      "to": "tunel",
+      "label": "HTTPS",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "tunel-nginx",
+      "from": "tunel",
+      "to": "nginx",
+      "label": "shopcart.dou2020.com",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "tunel-api",
+      "from": "tunel",
+      "to": "api",
+      "label": "api-shopcart (Swagger)",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "nginx-api",
+      "from": "nginx",
+      "to": "api",
+      "label": "proxy /api y SSE",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "api-correo",
+      "from": "api",
+      "to": "correo",
+      "label": "SMTP",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "api-imagenes",
+      "from": "api",
+      "to": "imagenes",
+      "label": "guarda y sirve",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "api-redis",
+      "from": "api",
+      "to": "redis",
+      "label": "sesiones y pub/sub",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "api-sql",
+      "from": "api",
+      "to": "sql",
+      "label": "solo EXECUTE",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "job-sql",
+      "from": "job",
+      "to": "sql",
+      "label": "libera reservas",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "dbinit-sql",
+      "from": "dbinit",
+      "to": "sql",
+      "label": "crea o actualiza",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Quién guarda qué",
+      "items": [
+        "SQL Server: todo el negocio",
+        "Redis: sesiones, revocación y caché",
+        "Redis no guarda existencias ni pedidos"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Tiempo real",
+      "items": [
+        "Cada cambio de un pedido se avisa por Redis",
+        "La API lo reenvía al navegador por SSE",
+        "Pasa por el túnel y por nginx, como /api"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Si Redis cae",
+      "items": [
+        "La autenticación responde 503",
+        "La caché se salta y se lee de la base"
+      ]
+    }
+  ]
+}

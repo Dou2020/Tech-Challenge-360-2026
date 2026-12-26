@@ -17,15 +17,16 @@ Para iniciar sesión usa los usuarios de [Credenciales de prueba](#credenciales-
 ## Contenido
 
 1. [Stack](#stack)
-2. [Estructura del repositorio](#estructura-del-repositorio)
-3. [Librerías](#librerías)
-4. [Decisiones técnicas y supuestos](#decisiones-técnicas-y-supuestos)
-5. [Ciclo de vida del pedido](#ciclo-de-vida-del-pedido)
-6. [Inicializar y ejecutar el proyecto](#inicializar-y-ejecutar-el-proyecto)
-7. [Backend](#backend) (detalle en [Backend/README.md](Backend/README.md))
-8. [Frontend](#frontend) (detalle en [Frontend/README.md](Frontend/README.md))
-9. [Base de datos](#base-de-datos) (detalle en [Database/README.md](Database/README.md))
-10. [Documentación de la API](#documentación-de-la-api)
+2. [Arquitectura](#arquitectura) (detalle por versión en [ESTRUCTURA.md](ESTRUCTURA.md))
+3. [Estructura del repositorio](#estructura-del-repositorio)
+4. [Librerías](#librerías)
+5. [Decisiones técnicas y supuestos](#decisiones-técnicas-y-supuestos)
+6. [Ciclo de vida del pedido](#ciclo-de-vida-del-pedido)
+7. [Inicializar y ejecutar el proyecto](#inicializar-y-ejecutar-el-proyecto)
+8. [Backend](#backend) (detalle en [Backend/README.md](Backend/README.md))
+9. [Frontend](#frontend) (detalle en [Frontend/README.md](Frontend/README.md))
+10. [Base de datos](#base-de-datos) (detalle en [Database/README.md](Database/README.md))
+11. [Documentación de la API](#documentación-de-la-api)
 
 ---
 
@@ -43,6 +44,30 @@ Para iniciar sesión usa los usuarios de [Credenciales de prueba](#credenciales-
 
 ---
 
+## Arquitectura
+
+Cada imagen abre el SVG completo. Los visores interactivos y la explicación de cada diagrama están en [ESTRUCTURA.md](ESTRUCTURA.md).
+
+### Vista general
+
+nginx sirve la aplicación y reenvía `/api` al backend, así que el navegador usa un solo origen. El backend solo tiene permiso `EXECUTE` sobre la base, y Redis no guarda datos de negocio.
+
+[![Arquitectura de ShopCart: navegador, túnel de Cloudflare, nginx, API, SQL Server, Redis, correo e imágenes](diagramas/v2/arquitectura.svg)](diagramas/v2/arquitectura.svg)
+
+### Checkout y pago
+
+Iniciar el checkout reserva la existencia 15 minutos. El pago crea el pedido en una sola transacción, y repetirlo con la misma `Idempotency-Key` devuelve el mismo pedido.
+
+[![Secuencia del checkout: reserva de existencia, pago idempotente y respuestas de error](diagramas/v2/checkout-pago.svg)](diagramas/v2/checkout-pago.svg)
+
+### Autenticación y sesiones
+
+Las sesiones viven en Redis, por lo que cerrar sesión tiene efecto inmediato. Si Redis no responde, la API contesta 503 en lugar de aceptar un token sin comprobarlo.
+
+[![Secuencia de autenticación: login, uso de la API, rotación del refresh token, reutilización, cierre de sesión y caída de Redis](diagramas/v2/autenticacion.svg)](diagramas/v2/autenticacion.svg)
+
+---
+
 ## Estructura del repositorio
 
 ```
@@ -56,8 +81,14 @@ ShopCart/
 │   └── README.md   # Librerías, cómo ejecutarlo y estructura de carpetas
 ├── docker-compose.yml
 ├── .env.example    # Variables de docker compose
+├── diagramas/      # Diagramas de cada versión: SVG, visor HTML y fuente JSON
+├── ESTRUCTURA.md   # Estructura del proyecto por versión, con diagramas
 └── README.md
 ```
+
+[![Árbol del repositorio con Backend, Frontend, Database, diagramas, Docker Compose, CI y túnel](diagramas/v1/repositorio.svg)](diagramas/v1/repositorio.svg)
+
+En [ESTRUCTURA.md](ESTRUCTURA.md#dónde-va-cada-cosa) está qué archivos se tocan para agregar un endpoint, una pantalla o un cambio de esquema.
 
 ---
 
@@ -255,6 +286,22 @@ La documentación del backend está en [Backend/README.md](Backend/README.md):
 
 El backend no contiene SQL: todo el acceso a datos pasa por `executeSp`, que solo ejecuta stored procedures, y el login `shopcart_app` solo tiene permiso `EXECUTE`.
 
+### Versión 1: módulos por capas
+
+Es la versión de esta rama. Todos los módulos resuelven una petición con el mismo recorrido; el ejemplo es «cancelar pedido».
+
+[![Recorrido de cancelar un pedido en la versión 1: rutas, middlewares, controlador, servicio, repositorio, executeSp y stored procedure](diagramas/v1/backend-capas.svg)](diagramas/v1/backend-capas.svg)
+
+Son 16 módulos, y solo `perfil` y `usuarios` dependen de otro (`auth`).
+
+[![Los 16 módulos agrupados por área, con sus endpoints, stored procedures y dependencias](diagramas/v1/backend-modulos.svg)](diagramas/v1/backend-modulos.svg)
+
+### Versión 2: slices con puertos y adaptadores
+
+La migración está en curso en otra rama, y su código todavía no está en `main`. Cada caso de uso tiene su propia carpeta y depende de interfaces, no de SQL Server ni de Redis. La comparación está en [Qué cambia respecto a la versión 1](ESTRUCTURA.md#qué-cambia-respecto-a-la-versión-1).
+
+[![El mismo caso en la versión 2: endpoint, caso de uso, puertos, adaptadores y stored procedure](diagramas/v2/backend-capas.svg)](diagramas/v2/backend-capas.svg)
+
 ---
 
 ## Frontend
@@ -264,6 +311,10 @@ La documentación del frontend (Fase 2) está en [Frontend/README.md](Frontend/R
 - [Librerías](Frontend/README.md#librerías) de la aplicación, del build y de pruebas
 - [Ejecutar](Frontend/README.md#ejecutar) con Docker Compose (nginx) o en desarrollo (Vite)
 - [Estructura](Frontend/README.md#estructura) de carpetas y convenciones
+
+Las páginas presentan con componentes y leen datos con hooks; solo `services/` habla con la API.
+
+[![Carpetas de src del frontend y sus dependencias: router, templates, pages, components, hooks, services y auth](diagramas/v1/frontend.svg)](diagramas/v1/frontend.svg)
 
 ---
 
@@ -278,7 +329,17 @@ La documentación de la base de datos está en [Database/README.md](Database/REA
 - [Patrón de los stored procedures que escriben](Database/README.md#patrón-de-los-stored-procedures-que-escriben), [vistas y funciones](Database/README.md#vistas-y-funciones) e [índices](Database/README.md#índices-principales)
 - [Pruebas de integridad](Database/README.md#pruebas-de-integridad)
 
-[![Diagrama entidad-relación de ShopCart](Database/diagrama/diagrama_er.svg)](Database/README.md#diagrama-entidad-relación)
+### Tablas
+
+Son 30 tablas agrupadas por módulo. El diagrama de [Database/README.md](Database/README.md#diagrama-entidad-relación) agrega los `CHECK`, los `UNIQUE` de varias columnas y los índices filtrados.
+
+[![Diagrama entidad-relación de ShopCart: 30 tablas agrupadas por módulo](diagramas/v2/base-de-datos.svg)](diagramas/v2/base-de-datos.svg)
+
+### Scripts
+
+Una base nueva ejecuta los 21 scripts en orden. Una existente conserva sus datos y solo ejecuta los de número 100 o mayor.
+
+[![Qué scripts ejecuta docker-init.sh en una base nueva y en una existente](diagramas/v1/scripts-sql.svg)](diagramas/v1/scripts-sql.svg)
 
 ---
 

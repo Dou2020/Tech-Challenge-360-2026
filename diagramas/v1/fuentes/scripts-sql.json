@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "docker-init.sh: qué scripts SQL ejecuta",
+    "locale": "es",
+    "output": "scripts-sql.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "quién lo inicia"
+        },
+        "security": {
+          "label": "decisión o revisión"
+        },
+        "database": {
+          "label": "scripts"
+        },
+        "backend": {
+          "label": "resultado"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "inicio",
+      "type": "external",
+      "label": "Inicio",
+      "sublabel": "Compose, a mano o pruebas",
+      "pos": [
+        40,
+        50
+      ],
+      "size": [
+        226,
+        62
+      ],
+      "icon": "terminal"
+    },
+    {
+      "id": "existe",
+      "type": "security",
+      "label": "¿Existe la base?",
+      "sublabel": "docker-init.sh la consulta",
+      "pos": [
+        322,
+        50
+      ],
+      "size": [
+        226,
+        62
+      ]
+    },
+    {
+      "id": "objetos",
+      "type": "database",
+      "label": "001 a 006",
+      "sublabel": "base, tablas, índices, triggers, funciones y vistas",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        226,
+        72
+      ]
+    },
+    {
+      "id": "sp",
+      "type": "database",
+      "label": "007 a 015",
+      "sublabel": "stored procedures",
+      "pos": [
+        322,
+        200
+      ],
+      "size": [
+        226,
+        72
+      ]
+    },
+    {
+      "id": "datos",
+      "type": "database",
+      "label": "080 a 090",
+      "sublabel": "permisos, catálogos y datos semilla",
+      "pos": [
+        604,
+        200
+      ],
+      "size": [
+        226,
+        72
+      ]
+    },
+    {
+      "id": "incrementales",
+      "type": "database",
+      "label": "100 a 102",
+      "sublabel": "cambios idempotentes",
+      "pos": [
+        604,
+        360
+      ],
+      "size": [
+        226,
+        62
+      ]
+    },
+    {
+      "id": "pruebas",
+      "type": "security",
+      "label": "pruebas/",
+      "sublabel": "solo con DB_PRUEBAS=true",
+      "pos": [
+        322,
+        360
+      ],
+      "size": [
+        226,
+        62
+      ]
+    },
+    {
+      "id": "lista",
+      "type": "backend",
+      "label": "Base lista",
+      "sublabel": "30 tablas · 103 SP",
+      "pos": [
+        40,
+        360
+      ],
+      "size": [
+        226,
+        62
+      ],
+      "icon": "database"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "solo si se crea la base",
+      "wraps": [
+        "objetos",
+        "sp",
+        "datos"
+      ],
+      "pad": 12
+    },
+    {
+      "kind": "region",
+      "label": "siempre",
+      "wraps": [
+        "incrementales",
+        "pruebas",
+        "lista"
+      ],
+      "pad": 12
+    }
+  ],
+  "connections": [
+    {
+      "id": "inicio-existe",
+      "from": "inicio",
+      "to": "existe",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "existe-objetos",
+      "from": "existe",
+      "to": "objetos",
+      "label": "no, o DB_RESET=true",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "objetos-sp",
+      "from": "objetos",
+      "to": "sp",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "sp-datos",
+      "from": "sp",
+      "to": "datos",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "datos-incrementales",
+      "from": "datos",
+      "to": "incrementales",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "existe-incrementales",
+      "from": "existe",
+      "to": "incrementales",
+      "label": "sí: conserva los datos",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "incrementales-pruebas",
+      "from": "incrementales",
+      "to": "pruebas",
+      "variant": "emphasis",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "pruebas-lista",
+      "from": "pruebas",
+      "to": "lista",
+      "variant": "emphasis",
+      "fromSide": "left",
+      "toSide": "right"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Regla para cambios nuevos",
+      "items": [
+        "Un cambio de esquema va en un script nuevo, 100 o mayor",
+        "Debe ser idempotente: se ejecuta en cada arranque"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Cuándo se borran datos",
+      "items": [
+        "Solo con DB_RESET=true",
+        "001 elimina la base y la crea de nuevo"
+      ]
+    }
+  ]
+}
