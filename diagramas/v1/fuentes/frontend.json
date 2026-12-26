@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Estructura del frontend: carpetas de src/",
+    "locale": "es",
+    "output": "frontend.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "interfaz"
+        },
+        "backend": {
+          "label": "estado y datos"
+        },
+        "security": {
+          "label": "sesión y roles"
+        },
+        "external": {
+          "label": "fuera del frontend"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "router",
+      "type": "frontend",
+      "label": "router.tsx",
+      "sublabel": "rutas con carga diferida",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "auth/",
+      "sublabel": "sesión y ProtectedRoute",
+      "pos": [
+        826,
+        60
+      ],
+      "size": [
+        178,
+        62
+      ]
+    },
+    {
+      "id": "templates",
+      "type": "frontend",
+      "label": "templates/",
+      "sublabel": "StoreLayout, AuthLayout, ConsoleLayout",
+      "pos": [
+        296,
+        60
+      ],
+      "size": [
+        226,
+        62
+      ]
+    },
+    {
+      "id": "pages",
+      "type": "frontend",
+      "label": "pages/",
+      "sublabel": "36 páginas",
+      "pos": [
+        296,
+        200
+      ],
+      "size": [
+        226,
+        62
+      ]
+    },
+    {
+      "id": "organisms",
+      "type": "frontend",
+      "label": "organisms/",
+      "sublabel": "41 componentes",
+      "pos": [
+        40,
+        340
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "molecules",
+      "type": "frontend",
+      "label": "molecules/",
+      "sublabel": "18 componentes",
+      "pos": [
+        40,
+        460
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "atoms",
+      "type": "frontend",
+      "label": "atoms/",
+      "sublabel": "10 componentes",
+      "pos": [
+        40,
+        580
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "hooks",
+      "type": "backend",
+      "label": "hooks/",
+      "sublabel": "tabla, tema, tiempo real",
+      "pos": [
+        562,
+        340
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "queries",
+      "type": "backend",
+      "label": "hooks/queries/",
+      "sublabel": "TanStack Query",
+      "pos": [
+        296,
+        460
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "services/api/",
+      "sublabel": "una función por endpoint",
+      "pos": [
+        296,
+        580
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "http",
+      "type": "backend",
+      "label": "services/http.ts",
+      "sublabel": "Bearer y refresh único",
+      "pos": [
+        562,
+        580
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "backend",
+      "type": "external",
+      "label": "API",
+      "sublabel": "/api",
+      "pos": [
+        826,
+        580
+      ],
+      "size": [
+        178,
+        62
+      ],
+      "icon": "gateway"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "components/",
+      "wraps": [
+        "organisms",
+        "molecules",
+        "atoms"
+      ],
+      "pad": 20
+    }
+  ],
+  "connections": [
+    {
+      "id": "router-templates",
+      "from": "router",
+      "to": "templates",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "router-auth",
+      "from": "router",
+      "to": "auth",
+      "label": "ProtectedRoute",
+      "fromSide": "top",
+      "toSide": "top"
+    },
+    {
+      "id": "router-pages",
+      "from": "router",
+      "to": "pages",
+      "label": "lazy",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "templates-auth",
+      "from": "templates",
+      "to": "auth",
+      "label": "usuario y rol",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "pages-organisms",
+      "from": "pages",
+      "to": "organisms",
+      "label": "presenta",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "pages-queries",
+      "from": "pages",
+      "to": "queries",
+      "label": "datos",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "pages-hooks",
+      "from": "pages",
+      "to": "hooks",
+      "label": "estado",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "organisms-molecules",
+      "from": "organisms",
+      "to": "molecules",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "molecules-atoms",
+      "from": "molecules",
+      "to": "atoms",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "hooks-queries",
+      "from": "hooks",
+      "to": "queries",
+      "label": "invalida",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "queries-api",
+      "from": "queries",
+      "to": "api",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "api-http",
+      "from": "api",
+      "to": "http",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "http-backend",
+      "from": "http",
+      "to": "backend",
+      "label": "fetch",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "http-auth",
+      "from": "http",
+      "to": "auth",
+      "label": "token",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Páginas por área",
+      "items": [
+        "tienda: 6",
+        "auth: 4",
+        "cuenta: 5",
+        "consola: 18",
+        "errores: 3"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Base sin dependencias de interfaz",
+      "items": [
+        "types, utils, config y data",
+        "Las usan todas las carpetas"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Excepciones",
+      "items": [
+        "Las páginas de auth y ReportesPage llaman a services/api",
+        "Algunos organismos leen datos con hooks/queries"
+      ]
+    }
+  ]
+}

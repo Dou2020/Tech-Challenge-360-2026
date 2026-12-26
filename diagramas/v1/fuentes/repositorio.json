@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "Estructura del repositorio",
+    "locale": "es",
+    "output": "repositorio.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "direction": "right",
+    "gapY": 24,
+    "nodeMaxW": 330
+  },
+  "nodes": [
+    {
+      "id": "repo",
+      "label": "ShopCart/",
+      "sublabel": "raíz del repositorio"
+    },
+    {
+      "id": "be",
+      "label": "Backend/",
+      "sublabel": "API REST en Express",
+      "parent": "repo"
+    },
+    {
+      "id": "be_src",
+      "label": "src/",
+      "sublabel": "módulos por capas y código común",
+      "parent": "be"
+    },
+    {
+      "id": "be_tests",
+      "label": "tests/",
+      "sublabel": "unitarias e integración",
+      "parent": "be"
+    },
+    {
+      "id": "be_api",
+      "label": "API.md",
+      "sublabel": "contrato de los endpoints",
+      "parent": "be"
+    },
+    {
+      "id": "fe",
+      "label": "Frontend/",
+      "sublabel": "aplicación React",
+      "parent": "repo"
+    },
+    {
+      "id": "fe_src",
+      "label": "src/",
+      "sublabel": "páginas, componentes, hooks, servicios",
+      "parent": "fe"
+    },
+    {
+      "id": "fe_nginx",
+      "label": "nginx.conf",
+      "sublabel": "sirve la SPA y reenvía /api",
+      "parent": "fe"
+    },
+    {
+      "id": "db",
+      "label": "Database/",
+      "sublabel": "SQL Server",
+      "parent": "repo"
+    },
+    {
+      "id": "db_scripts",
+      "label": "scripts/",
+      "sublabel": "21 scripts numerados",
+      "parent": "db"
+    },
+    {
+      "id": "db_pruebas",
+      "label": "pruebas/",
+      "sublabel": "reglas de integridad",
+      "parent": "db"
+    },
+    {
+      "id": "db_init",
+      "label": "docker-init.sh",
+      "sublabel": "ejecuta los scripts en orden",
+      "parent": "db"
+    },
+    {
+      "id": "db_script",
+      "label": "script.sql",
+      "sublabel": "los mismos scripts en un archivo",
+      "parent": "db"
+    },
+    {
+      "id": "dia",
+      "label": "diagramas/",
+      "sublabel": "v1/ y v2/ con sus fuentes",
+      "parent": "repo"
+    },
+    {
+      "id": "compose",
+      "label": "docker-compose.yml",
+      "sublabel": "base, Redis, correo, API y web",
+      "parent": "repo"
+    },
+    {
+      "id": "gh",
+      "label": ".github/",
+      "sublabel": "CI: tipos, lint y pruebas",
+      "parent": "repo"
+    },
+    {
+      "id": "cf",
+      "label": ".cloudflared/",
+      "sublabel": "túnel de publicación",
+      "parent": "repo"
+    }
+  ]
+}
