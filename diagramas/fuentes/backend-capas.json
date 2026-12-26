@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Capas del backend: el slice «cancelar pedido»",
+    "locale": "es",
+    "output": "backend-capas.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "entrada y código sin migrar"
+        },
+        "security": {
+          "label": "composición y guardas"
+        },
+        "frontend": {
+          "label": "presentación"
+        },
+        "backend": {
+          "label": "aplicación y adaptadores"
+        },
+        "cloud": {
+          "label": "puertos (interfaces)"
+        },
+        "database": {
+          "label": "datos y servicios"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "peticion",
+      "type": "external",
+      "label": "Petición HTTP",
+      "sublabel": "POST …/pedidos/:id/cancelar",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        196,
+        70
+      ]
+    },
+    {
+      "id": "guardas",
+      "type": "security",
+      "label": "http/middlewares",
+      "sublabel": "authenticate, authorize, validate",
+      "pos": [
+        296,
+        40
+      ],
+      "size": [
+        190,
+        70
+      ]
+    },
+    {
+      "id": "compone",
+      "type": "security",
+      "label": "Composición",
+      "sublabel": "contenedor.ts · pedidos.modulo.ts",
+      "pos": [
+        566,
+        40
+      ],
+      "size": [
+        190,
+        70
+      ],
+      "icon": "tool"
+    },
+    {
+      "id": "endpoint",
+      "type": "frontend",
+      "label": "Endpoint",
+      "sublabel": "cancelarPedido.endpoint.ts",
+      "pos": [
+        296,
+        210
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "icon": "gateway"
+    },
+    {
+      "id": "caso",
+      "type": "backend",
+      "label": "Caso de uso",
+      "sublabel": "cancelarPedido.caso.ts",
+      "pos": [
+        566,
+        210
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "puertos",
+      "type": "cloud",
+      "label": "Puertos",
+      "sublabel": "del caso y nucleo/puertos",
+      "pos": [
+        856,
+        210
+      ],
+      "size": [
+        190,
+        62
+      ],
+      "icon": "none"
+    },
+    {
+      "id": "sp",
+      "type": "backend",
+      "label": "Adaptador SP",
+      "sublabel": "cancelarPedido.sp.ts",
+      "pos": [
+        566,
+        360
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "comunes",
+      "type": "backend",
+      "label": "infraestructura/",
+      "sublabel": "redis, correo, seguridad…",
+      "pos": [
+        856,
+        360
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "modulos",
+      "type": "external",
+      "label": "src/modules/ (14)",
+      "sublabel": "por capas, sin migrar",
+      "pos": [
+        40,
+        500
+      ],
+      "size": [
+        196,
+        62
+      ]
+    },
+    {
+      "id": "ejecuta",
+      "type": "backend",
+      "label": "executeSp",
+      "sublabel": "único acceso a la base",
+      "pos": [
+        566,
+        500
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "servicios",
+      "type": "database",
+      "label": "Redis y SMTP",
+      "sublabel": "caché, eventos y correo",
+      "pos": [
+        856,
+        500
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "base",
+      "type": "database",
+      "label": "SQL Server",
+      "sublabel": "SP_Pedidos_Cancelar",
+      "pos": [
+        566,
+        640
+      ],
+      "size": [
+        190,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "features/pedidos/cancelar-pedido/",
+      "wraps": [
+        "endpoint",
+        "caso",
+        "sp"
+      ],
+      "pad": 20
+    }
+  ],
+  "connections": [
+    {
+      "id": "peticion-guardas",
+      "from": "peticion",
+      "to": "guardas",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "guardas-endpoint",
+      "from": "guardas",
+      "to": "endpoint",
+      "label": "petición válida",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "guardas-modulos",
+      "from": "guardas",
+      "to": "modulos",
+      "label": "rutas sin migrar",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "compone-caso",
+      "from": "compone",
+      "to": "caso",
+      "label": "inyecta adaptadores",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "endpoint-caso",
+      "from": "endpoint",
+      "to": "caso",
+      "label": "comando",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "caso-puertos",
+      "from": "caso",
+      "to": "puertos",
+      "label": "depende de",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "sp-puertos",
+      "from": "sp",
+      "to": "puertos",
+      "label": "implementa",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "bottom"
+    },
+    {
+      "id": "comunes-puertos",
+      "from": "comunes",
+      "to": "puertos",
+      "label": "implementa",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "sp-ejecuta",
+      "from": "sp",
+      "to": "ejecuta",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "modulos-ejecuta",
+      "from": "modulos",
+      "to": "ejecuta",
+      "label": "repository: también solo SP",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "ejecuta-base",
+      "from": "ejecuta",
+      "to": "base",
+      "label": "EXEC tipado",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "comunes-servicios",
+      "from": "comunes",
+      "to": "servicios",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Regla de dependencias",
+      "items": [
+        "El caso no conoce Express, SQL ni Redis",
+        "El endpoint solo importa el tipo del caso",
+        "Una feature nunca importa otra"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Quién la vigila",
+      "items": [
+        "tests/unit/arquitectura.test.ts revisa los imports",
+        "Corre con las pruebas unitarias y en CI"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Migración en curso",
+      "items": [
+        "Ya son slices: sistema y pedidos",
+        "Los demás siguen en src/modules/ y toman authenticate de compat.ts"
+      ]
+    }
+  ]
+}

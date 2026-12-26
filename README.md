@@ -17,15 +17,16 @@ Para iniciar sesión usa los usuarios de [Credenciales de prueba](#credenciales-
 ## Contenido
 
 1. [Stack](#stack)
-2. [Estructura del repositorio](#estructura-del-repositorio)
-3. [Librerías](#librerías)
-4. [Decisiones técnicas y supuestos](#decisiones-técnicas-y-supuestos)
-5. [Ciclo de vida del pedido](#ciclo-de-vida-del-pedido)
-6. [Inicializar y ejecutar el proyecto](#inicializar-y-ejecutar-el-proyecto)
-7. [Backend](#backend) (detalle en [Backend/README.md](Backend/README.md))
-8. [Frontend](#frontend) (detalle en [Frontend/README.md](Frontend/README.md))
-9. [Base de datos](#base-de-datos) (detalle en [Database/README.md](Database/README.md))
-10. [Documentación de la API](#documentación-de-la-api)
+2. [Arquitectura](#arquitectura) (diagramas en [diagramas/README.md](diagramas/README.md))
+3. [Estructura del repositorio](#estructura-del-repositorio)
+4. [Librerías](#librerías)
+5. [Decisiones técnicas y supuestos](#decisiones-técnicas-y-supuestos)
+6. [Ciclo de vida del pedido](#ciclo-de-vida-del-pedido)
+7. [Inicializar y ejecutar el proyecto](#inicializar-y-ejecutar-el-proyecto)
+8. [Backend](#backend) (detalle en [Backend/README.md](Backend/README.md))
+9. [Frontend](#frontend) (detalle en [Frontend/README.md](Frontend/README.md))
+10. [Base de datos](#base-de-datos) (detalle en [Database/README.md](Database/README.md))
+11. [Documentación de la API](#documentación-de-la-api)
 
 ---
 
@@ -43,6 +44,46 @@ Para iniciar sesión usa los usuarios de [Credenciales de prueba](#credenciales-
 
 ---
 
+## Arquitectura
+
+Cada imagen abre el SVG completo. El visor interactivo se descarga y se abre en el navegador, porque GitHub no lo ejecuta (ver [diagramas/README.md](diagramas/README.md)).
+
+### Vista general
+
+nginx sirve la aplicación y reenvía `/api` al backend, así que el navegador usa un solo origen. El backend solo tiene permiso `EXECUTE` sobre la base, y Redis no guarda datos de negocio.
+
+[![Arquitectura de ShopCart: navegador, túnel de Cloudflare, nginx, API, SQL Server, Redis, correo e imágenes](diagramas/arquitectura.svg)](diagramas/arquitectura.svg)
+
+Visor: [arquitectura.html](diagramas/arquitectura.html)
+
+### Capas del backend
+
+El caso de uso depende de interfaces (puertos), no de SQL Server ni de Redis; los adaptadores se conectan al arrancar. La migración a esta estructura sigue en curso: los módulos de `src/modules/` conservan las capas anteriores y también acceden a la base solo con stored procedures.
+
+[![Capas del backend con el caso de cancelar un pedido: endpoint, caso de uso, puertos, adaptadores y stored procedure](diagramas/backend-capas.svg)](diagramas/backend-capas.svg)
+
+Visor: [backend-capas.html](diagramas/backend-capas.html)
+
+### Checkout y pago
+
+Iniciar el checkout reserva la existencia 15 minutos. El pago crea el pedido en una sola transacción, y repetirlo con la misma `Idempotency-Key` devuelve el mismo pedido en lugar de cobrar otra vez.
+
+[![Secuencia del checkout: reserva de existencia, pago idempotente y respuestas de error](diagramas/checkout-pago.svg)](diagramas/checkout-pago.svg)
+
+Visor: [checkout-pago.html](diagramas/checkout-pago.html)
+
+### Autenticación y sesiones
+
+Las sesiones viven en Redis, por lo que cerrar sesión o desactivar a un usuario tiene efecto inmediato. Reutilizar un refresh token ya rotado cierra la sesión completa, y si Redis no responde la API contesta 503 en lugar de aceptar un token sin comprobarlo.
+
+[![Secuencia de autenticación: login, uso de la API, rotación del refresh token, reutilización, cierre de sesión y caída de Redis](diagramas/autenticacion.svg)](diagramas/autenticacion.svg)
+
+Visor: [autenticacion.html](diagramas/autenticacion.html)
+
+El diagrama de la base de datos está en [Base de datos](#base-de-datos).
+
+---
+
 ## Estructura del repositorio
 
 ```
@@ -54,6 +95,8 @@ ShopCart/
 │   └── README.md   # Diseño de la base, cómo crearla y diagrama entidad-relación
 ├── Frontend/       # Aplicación React (Fase 2)
 │   └── README.md   # Librerías, cómo ejecutarlo y estructura de carpetas
+├── diagramas/      # Diagramas en SVG, visores HTML y sus fuentes JSON
+│   └── README.md   # Qué muestra cada uno y cómo regenerarlos
 ├── docker-compose.yml
 ├── .env.example    # Variables de docker compose
 └── README.md
@@ -278,7 +321,9 @@ La documentación de la base de datos está en [Database/README.md](Database/REA
 - [Patrón de los stored procedures que escriben](Database/README.md#patrón-de-los-stored-procedures-que-escriben), [vistas y funciones](Database/README.md#vistas-y-funciones) e [índices](Database/README.md#índices-principales)
 - [Pruebas de integridad](Database/README.md#pruebas-de-integridad)
 
-[![Diagrama entidad-relación de ShopCart](Database/diagrama/diagrama_er.svg)](Database/README.md#diagrama-entidad-relación)
+[![Diagrama entidad-relación de ShopCart: 30 tablas agrupadas por módulo](diagramas/base-de-datos.svg)](diagramas/base-de-datos.svg)
+
+La imagen abre el SVG a tamaño completo. Visor: [base-de-datos.html](diagramas/base-de-datos.html)
 
 ---
 

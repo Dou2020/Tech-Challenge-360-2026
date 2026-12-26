@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Checkout y pago idempotente",
+    "locale": "es",
+    "output": "checkout-pago.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "emphasis": {
+          "label": "paso principal"
+        },
+        "default": {
+          "label": "consulta o escritura"
+        },
+        "return": {
+          "label": "respuesta"
+        },
+        "dashed": {
+          "label": "aviso, sin esperar"
+        },
+        "security": {
+          "label": "guarda o rechazo"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "nav",
+      "type": "external",
+      "label": "Navegador",
+      "sublabel": "cliente con sesión",
+      "icon": "person"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API",
+      "sublabel": "checkout.service"
+    },
+    {
+      "id": "sp",
+      "type": "backend",
+      "label": "Stored procedure",
+      "sublabel": "dueño de la transacción"
+    },
+    {
+      "id": "bd",
+      "type": "database",
+      "label": "Tablas",
+      "sublabel": "SQL Server"
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "caché y pub/sub"
+    }
+  ],
+  "segments": [
+    {
+      "from": 158,
+      "to": 382,
+      "label": "1. Iniciar: aparta la existencia"
+    },
+    {
+      "from": 408,
+      "to": 752,
+      "label": "2. Pagar con Idempotency-Key: una sola transacción"
+    },
+    {
+      "from": 778,
+      "to": 1032,
+      "label": "3. Si la clave se repite o el pago falla"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "nav",
+      "to": "api",
+      "y": 186,
+      "label": "POST /checkout/iniciar",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m2",
+      "from": "api",
+      "to": "sp",
+      "y": 216,
+      "label": "SP_Inventario_ReservarExistencia",
+      "variant": "default"
+    },
+    {
+      "id": "m3",
+      "from": "sp",
+      "to": "bd",
+      "y": 246,
+      "label": "bloquea el carrito y sus variantes",
+      "variant": "default"
+    },
+    {
+      "id": "m4",
+      "from": "sp",
+      "to": "bd",
+      "y": 276,
+      "label": "reserva 15 minutos",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m5",
+      "from": "sp",
+      "to": "api",
+      "y": 306,
+      "label": "resumen con vencimiento",
+      "variant": "return"
+    },
+    {
+      "id": "m6",
+      "from": "api",
+      "to": "nav",
+      "y": 336,
+      "label": "200 y cuenta regresiva",
+      "variant": "return"
+    },
+    {
+      "id": "m7",
+      "from": "api",
+      "to": "nav",
+      "y": 366,
+      "label": "409 STOCK_INSUFICIENTE",
+      "variant": "security"
+    },
+    {
+      "id": "m8",
+      "from": "nav",
+      "to": "api",
+      "y": 436,
+      "label": "POST /checkout/pagar",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m9",
+      "from": "api",
+      "to": "sp",
+      "y": 466,
+      "label": "SP_Pedidos_CrearPedido + clave",
+      "variant": "default"
+    },
+    {
+      "id": "m10",
+      "from": "sp",
+      "to": "bd",
+      "y": 496,
+      "label": "sp_getapplock por clave",
+      "variant": "security"
+    },
+    {
+      "id": "m11",
+      "from": "sp",
+      "to": "bd",
+      "y": 526,
+      "label": "bloquea carrito, cupón, variantes",
+      "variant": "default"
+    },
+    {
+      "id": "m12",
+      "from": "sp",
+      "to": "bd",
+      "y": 556,
+      "label": "valida reserva, cupón y tarjeta",
+      "variant": "security"
+    },
+    {
+      "id": "m13",
+      "from": "sp",
+      "to": "bd",
+      "y": 586,
+      "label": "pedido, kardex, pago, bitácora",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m14",
+      "from": "bd",
+      "to": "sp",
+      "y": 616,
+      "label": "COMMIT",
+      "variant": "return"
+    },
+    {
+      "id": "m15",
+      "from": "sp",
+      "to": "api",
+      "y": 646,
+      "label": "Repetido = 0",
+      "variant": "return"
+    },
+    {
+      "id": "m16",
+      "from": "api",
+      "to": "redis",
+      "y": 676,
+      "label": "invalida la caché de reportes",
+      "variant": "default"
+    },
+    {
+      "id": "m17",
+      "from": "api",
+      "to": "redis",
+      "y": 706,
+      "label": "publica pedido CREADO",
+      "variant": "dashed"
+    },
+    {
+      "id": "m18",
+      "from": "api",
+      "to": "nav",
+      "y": 736,
+      "label": "201 con el pedido",
+      "variant": "return"
+    },
+    {
+      "id": "m19",
+      "from": "sp",
+      "to": "api",
+      "y": 806,
+      "label": "misma clave, mismo carrito",
+      "variant": "return"
+    },
+    {
+      "id": "m20",
+      "from": "api",
+      "to": "nav",
+      "y": 836,
+      "label": "200 con el mismo pedido",
+      "variant": "return"
+    },
+    {
+      "id": "m21",
+      "from": "sp",
+      "to": "api",
+      "y": 866,
+      "label": "misma clave, otro carrito",
+      "variant": "security"
+    },
+    {
+      "id": "m22",
+      "from": "api",
+      "to": "nav",
+      "y": 896,
+      "label": "409 IDEMPOTENCIA_CONFLICTO",
+      "variant": "security"
+    },
+    {
+      "id": "m23",
+      "from": "sp",
+      "to": "api",
+      "y": 926,
+      "label": "tarjeta 0000: nada escrito",
+      "variant": "security"
+    },
+    {
+      "id": "m24",
+      "from": "api",
+      "to": "nav",
+      "y": 956,
+      "label": "402 PAGO_RECHAZADO",
+      "variant": "security"
+    },
+    {
+      "id": "m25",
+      "from": "sp",
+      "to": "api",
+      "y": 986,
+      "label": "reserva vencida",
+      "variant": "security"
+    },
+    {
+      "id": "m26",
+      "from": "api",
+      "to": "nav",
+      "y": 1016,
+      "label": "409 RESERVA_VENCIDA",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "La clave de idempotencia",
+      "items": [
+        "El navegador genera un UUID por intento y lo reutiliza al reintentar",
+        "El pedido guarda la clave y una huella SHA-256 de la solicitud"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Sin sobreventa",
+      "items": [
+        "Las variantes se bloquean siempre en el mismo orden",
+        "Un CHECK impide reservar más de lo que hay"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Después de un rechazo",
+      "items": [
+        "Con 402 la reserva sigue vigente y se puede probar otra tarjeta",
+        "Un job libera cada minuto las reservas vencidas"
+      ]
+    }
+  ]
+}

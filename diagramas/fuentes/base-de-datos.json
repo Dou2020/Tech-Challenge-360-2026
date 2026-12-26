@@ -1,0 +1,1680 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Base de datos de ShopCart: 30 tablas",
+    "locale": "es",
+    "output": "base-de-datos.html",
+    "quality_profile": "standard",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "pk": {
+          "label": "llave primaria"
+        },
+        "fk": {
+          "label": "llave foránea"
+        },
+        "uk": {
+          "label": "única por sí sola"
+        },
+        "one": {
+          "label": "uno"
+        },
+        "many": {
+          "label": "muchos"
+        },
+        "optional": {
+          "label": "opcional"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "entities": [
+    {
+      "id": "Rol",
+      "label": "Rol",
+      "tag": "Seguridad",
+      "attributes": [
+        {
+          "name": "IDRol",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "Nombre",
+          "type": "nvarchar(30)",
+          "key": "uk"
+        }
+      ],
+      "row": 3,
+      "col": 0
+    },
+    {
+      "id": "Usuario",
+      "label": "Usuario",
+      "tag": "Seguridad",
+      "attributes": [
+        {
+          "name": "IDUsuario",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDRol",
+          "type": "int",
+          "key": "fk",
+          "references": "Rol.IDRol"
+        },
+        {
+          "name": "Correo",
+          "type": "nvarchar(150)",
+          "key": "uk"
+        },
+        {
+          "name": "HashContrasena",
+          "type": "nvarchar(255) null"
+        },
+        {
+          "name": "Nombre",
+          "type": "nvarchar(100)"
+        },
+        {
+          "name": "Apellido",
+          "type": "nvarchar(100)"
+        },
+        {
+          "name": "Telefono",
+          "type": "nvarchar(20) null"
+        },
+        {
+          "name": "Activo",
+          "type": "bit"
+        },
+        {
+          "name": "FechaCreacion",
+          "type": "datetime2"
+        },
+        {
+          "name": "FechaModificacion",
+          "type": "datetime2 null"
+        }
+      ],
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "Direccion",
+      "label": "Direccion",
+      "tag": "Seguridad",
+      "attributes": [
+        {
+          "name": "IDDireccion",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDUsuario",
+          "type": "int",
+          "key": "fk",
+          "references": "Usuario.IDUsuario"
+        },
+        {
+          "name": "Alias",
+          "type": "nvarchar(50)"
+        },
+        {
+          "name": "NombreDestinatario",
+          "type": "nvarchar(150)"
+        },
+        {
+          "name": "Telefono",
+          "type": "nvarchar(20)"
+        },
+        {
+          "name": "Linea1",
+          "type": "nvarchar(200)"
+        },
+        {
+          "name": "Linea2",
+          "type": "nvarchar(200) null"
+        },
+        {
+          "name": "Municipio",
+          "type": "nvarchar(100)"
+        },
+        {
+          "name": "Departamento",
+          "type": "nvarchar(100)"
+        },
+        {
+          "name": "CodigoPostal",
+          "type": "nvarchar(10) null"
+        },
+        {
+          "name": "Referencias",
+          "type": "nvarchar(300) null"
+        },
+        {
+          "name": "Activo",
+          "type": "bit"
+        }
+      ],
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "TarjetaGuardada",
+      "label": "TarjetaGuardada",
+      "tag": "Seguridad",
+      "attributes": [
+        {
+          "name": "IDTarjetaGuardada",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDUsuario",
+          "type": "int",
+          "key": "fk",
+          "references": "Usuario.IDUsuario"
+        },
+        {
+          "name": "Titular",
+          "type": "nvarchar(150)"
+        },
+        {
+          "name": "Ultimos4",
+          "type": "char(4)"
+        },
+        {
+          "name": "Tipo",
+          "type": "nvarchar(10)"
+        },
+        {
+          "name": "Marca",
+          "type": "nvarchar(20)"
+        },
+        {
+          "name": "Predeterminada",
+          "type": "bit"
+        },
+        {
+          "name": "FechaCreacion",
+          "type": "datetime2"
+        }
+      ],
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "Categoria",
+      "label": "Categoria",
+      "tag": "Catálogo",
+      "attributes": [
+        {
+          "name": "IDCategoria",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "Nombre",
+          "type": "nvarchar(100)",
+          "key": "uk"
+        },
+        {
+          "name": "Descripcion",
+          "type": "nvarchar(500) null"
+        },
+        {
+          "name": "Activo",
+          "type": "bit"
+        }
+      ],
+      "row": 4,
+      "col": 5
+    },
+    {
+      "id": "Producto",
+      "label": "Producto",
+      "tag": "Catálogo",
+      "attributes": [
+        {
+          "name": "IDProducto",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDCategoria",
+          "type": "int",
+          "key": "fk",
+          "references": "Categoria.IDCategoria"
+        },
+        {
+          "name": "Nombre",
+          "type": "nvarchar(150)"
+        },
+        {
+          "name": "Descripcion",
+          "type": "nvarchar(max) null"
+        },
+        {
+          "name": "Activo",
+          "type": "bit"
+        },
+        {
+          "name": "FechaCreacion",
+          "type": "datetime2"
+        },
+        {
+          "name": "FechaModificacion",
+          "type": "datetime2 null"
+        }
+      ],
+      "row": 1,
+      "col": 5
+    },
+    {
+      "id": "ProductoImagen",
+      "label": "ProductoImagen",
+      "tag": "Catálogo",
+      "attributes": [
+        {
+          "name": "IDProductoImagen",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDProducto",
+          "type": "int",
+          "key": "fk",
+          "references": "Producto.IDProducto"
+        },
+        {
+          "name": "Url",
+          "type": "nvarchar(500)"
+        },
+        {
+          "name": "Orden",
+          "type": "tinyint"
+        },
+        {
+          "name": "EsPrincipal",
+          "type": "bit"
+        }
+      ],
+      "row": 2,
+      "col": 5
+    },
+    {
+      "id": "Atributo",
+      "label": "Atributo",
+      "tag": "Catálogo",
+      "attributes": [
+        {
+          "name": "IDAtributo",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "Nombre",
+          "type": "nvarchar(50)",
+          "key": "uk"
+        }
+      ],
+      "row": 6,
+      "col": 5
+    },
+    {
+      "id": "ValorAtributo",
+      "label": "ValorAtributo",
+      "tag": "Catálogo",
+      "attributes": [
+        {
+          "name": "IDValorAtributo",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDAtributo",
+          "type": "int",
+          "key": "fk",
+          "references": "Atributo.IDAtributo"
+        },
+        {
+          "name": "Valor",
+          "type": "nvarchar(50)"
+        }
+      ],
+      "row": 5,
+      "col": 5
+    },
+    {
+      "id": "Variante",
+      "label": "Variante",
+      "tag": "Catálogo",
+      "attributes": [
+        {
+          "name": "IDVariante",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDProducto",
+          "type": "int",
+          "key": "fk",
+          "references": "Producto.IDProducto"
+        },
+        {
+          "name": "SKU",
+          "type": "nvarchar(50)",
+          "key": "uk"
+        },
+        {
+          "name": "Precio",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "ExistenciaFisica",
+          "type": "int"
+        },
+        {
+          "name": "ExistenciaReservada",
+          "type": "int"
+        },
+        {
+          "name": "Activo",
+          "type": "bit"
+        },
+        {
+          "name": "RowVersion",
+          "type": "rowversion"
+        }
+      ],
+      "row": 0,
+      "col": 5
+    },
+    {
+      "id": "VarianteValorAtributo",
+      "label": "VarianteValorAtributo",
+      "tag": "Catálogo",
+      "attributes": [
+        {
+          "name": "IDVarianteValorAtributo",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDVariante",
+          "type": "int",
+          "key": "fk",
+          "references": "Variante.IDVariante"
+        },
+        {
+          "name": "IDAtributo",
+          "type": "int",
+          "key": "fk",
+          "references": "ValorAtributo.IDAtributo"
+        },
+        {
+          "name": "IDValorAtributo",
+          "type": "int",
+          "key": "fk",
+          "references": "ValorAtributo.IDValorAtributo"
+        }
+      ],
+      "row": 3,
+      "col": 5
+    },
+    {
+      "id": "TipoMovimientoInventario",
+      "label": "TipoMovimientoInventario",
+      "tag": "Inventario",
+      "attributes": [
+        {
+          "name": "IDTipoMovimientoInventario",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "Codigo",
+          "type": "nvarchar(30)",
+          "key": "uk"
+        },
+        {
+          "name": "Nombre",
+          "type": "nvarchar(100)"
+        },
+        {
+          "name": "Signo",
+          "type": "smallint"
+        }
+      ],
+      "row": 1,
+      "col": 3
+    },
+    {
+      "id": "MovimientoInventario",
+      "label": "MovimientoInventario",
+      "tag": "Inventario",
+      "attributes": [
+        {
+          "name": "IDMovimientoInventario",
+          "type": "bigint",
+          "key": "pk"
+        },
+        {
+          "name": "IDVariante",
+          "type": "int",
+          "key": "fk",
+          "references": "Variante.IDVariante"
+        },
+        {
+          "name": "IDTipoMovimientoInventario",
+          "type": "int",
+          "key": "fk",
+          "references": "TipoMovimientoInventario.IDTipoMovimientoInventario"
+        },
+        {
+          "name": "Signo",
+          "type": "smallint",
+          "key": "fk",
+          "references": "TipoMovimientoInventario.Signo"
+        },
+        {
+          "name": "IDUsuario",
+          "type": "int",
+          "key": "fk",
+          "references": "Usuario.IDUsuario"
+        },
+        {
+          "name": "IDPedido",
+          "type": "int null",
+          "key": "fk",
+          "references": "Pedido.IDPedido"
+        },
+        {
+          "name": "IDDevolucion",
+          "type": "int null",
+          "key": "fk",
+          "references": "Devolucion.IDDevolucion"
+        },
+        {
+          "name": "Cantidad",
+          "type": "int"
+        },
+        {
+          "name": "ExistenciaAnterior",
+          "type": "int"
+        },
+        {
+          "name": "ExistenciaNueva",
+          "type": "int"
+        },
+        {
+          "name": "Motivo",
+          "type": "nvarchar(300)"
+        },
+        {
+          "name": "Fecha",
+          "type": "datetime2"
+        }
+      ],
+      "row": 2,
+      "col": 3
+    },
+    {
+      "id": "ReservaExistencia",
+      "label": "ReservaExistencia",
+      "tag": "Inventario",
+      "attributes": [
+        {
+          "name": "IDReservaExistencia",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDCarrito",
+          "type": "int",
+          "key": "fk",
+          "references": "Carrito.IDCarrito"
+        },
+        {
+          "name": "IDVariante",
+          "type": "int",
+          "key": "fk",
+          "references": "Variante.IDVariante"
+        },
+        {
+          "name": "Cantidad",
+          "type": "int"
+        },
+        {
+          "name": "Estado",
+          "type": "nvarchar(20)"
+        },
+        {
+          "name": "FechaExpiracion",
+          "type": "datetime2"
+        },
+        {
+          "name": "FechaCreacion",
+          "type": "datetime2"
+        }
+      ],
+      "row": 0,
+      "col": 3
+    },
+    {
+      "id": "Carrito",
+      "label": "Carrito",
+      "tag": "Carrito",
+      "attributes": [
+        {
+          "name": "IDCarrito",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDUsuario",
+          "type": "int null",
+          "key": "fk",
+          "references": "Usuario.IDUsuario"
+        },
+        {
+          "name": "TokenInvitado",
+          "type": "uniqueidentifier null",
+          "key": "uk"
+        },
+        {
+          "name": "IDCupon",
+          "type": "int null",
+          "key": "fk",
+          "references": "Cupon.IDCupon"
+        },
+        {
+          "name": "Estado",
+          "type": "nvarchar(20)"
+        },
+        {
+          "name": "FechaCreacion",
+          "type": "datetime2"
+        },
+        {
+          "name": "FechaUltimaActividad",
+          "type": "datetime2"
+        }
+      ],
+      "row": 1,
+      "col": 4
+    },
+    {
+      "id": "CarritoDetalle",
+      "label": "CarritoDetalle",
+      "tag": "Carrito",
+      "attributes": [
+        {
+          "name": "IDCarritoDetalle",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDCarrito",
+          "type": "int",
+          "key": "fk",
+          "references": "Carrito.IDCarrito"
+        },
+        {
+          "name": "IDVariante",
+          "type": "int",
+          "key": "fk",
+          "references": "Variante.IDVariante"
+        },
+        {
+          "name": "Cantidad",
+          "type": "int"
+        },
+        {
+          "name": "FechaAgregado",
+          "type": "datetime2"
+        }
+      ],
+      "row": 0,
+      "col": 4
+    },
+    {
+      "id": "Cupon",
+      "label": "Cupon",
+      "tag": "Cupones",
+      "attributes": [
+        {
+          "name": "IDCupon",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "Codigo",
+          "type": "nvarchar(30)",
+          "key": "uk"
+        },
+        {
+          "name": "Descripcion",
+          "type": "nvarchar(300) null"
+        },
+        {
+          "name": "TipoDescuento",
+          "type": "nvarchar(20)"
+        },
+        {
+          "name": "Valor",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "IDCategoria",
+          "type": "int null",
+          "key": "fk",
+          "references": "Categoria.IDCategoria"
+        },
+        {
+          "name": "MontoMinimo",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "FechaInicio",
+          "type": "datetime2"
+        },
+        {
+          "name": "FechaFin",
+          "type": "datetime2"
+        },
+        {
+          "name": "LimiteUsosTotal",
+          "type": "int"
+        },
+        {
+          "name": "LimiteUsosPorCliente",
+          "type": "int"
+        },
+        {
+          "name": "UsosActuales",
+          "type": "int"
+        },
+        {
+          "name": "Activo",
+          "type": "bit"
+        }
+      ],
+      "row": 4,
+      "col": 3
+    },
+    {
+      "id": "UsoCupon",
+      "label": "UsoCupon",
+      "tag": "Cupones",
+      "attributes": [
+        {
+          "name": "IDUsoCupon",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDCupon",
+          "type": "int",
+          "key": "fk",
+          "references": "Cupon.IDCupon"
+        },
+        {
+          "name": "IDUsuario",
+          "type": "int",
+          "key": "fk",
+          "references": "Usuario.IDUsuario"
+        },
+        {
+          "name": "IDPedido",
+          "type": "int",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "Pedido.IDPedido"
+        },
+        {
+          "name": "Fecha",
+          "type": "datetime2"
+        }
+      ],
+      "row": 3,
+      "col": 3
+    },
+    {
+      "id": "Sucursal",
+      "label": "Sucursal",
+      "tag": "Pedidos",
+      "attributes": [
+        {
+          "name": "IDSucursal",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "Nombre",
+          "type": "nvarchar(100)",
+          "key": "uk"
+        },
+        {
+          "name": "Telefono",
+          "type": "nvarchar(20)"
+        },
+        {
+          "name": "Linea1",
+          "type": "nvarchar(200)"
+        },
+        {
+          "name": "Linea2",
+          "type": "nvarchar(200) null"
+        },
+        {
+          "name": "Municipio",
+          "type": "nvarchar(100)"
+        },
+        {
+          "name": "Departamento",
+          "type": "nvarchar(100)"
+        },
+        {
+          "name": "CodigoPostal",
+          "type": "nvarchar(10) null"
+        },
+        {
+          "name": "Horario",
+          "type": "nvarchar(200) null"
+        },
+        {
+          "name": "Activo",
+          "type": "bit"
+        },
+        {
+          "name": "FechaCreacion",
+          "type": "datetime2"
+        },
+        {
+          "name": "FechaModificacion",
+          "type": "datetime2"
+        }
+      ],
+      "row": 4,
+      "col": 2
+    },
+    {
+      "id": "MetodoEnvio",
+      "label": "MetodoEnvio",
+      "tag": "Pedidos",
+      "attributes": [
+        {
+          "name": "IDMetodoEnvio",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "Nombre",
+          "type": "nvarchar(100)",
+          "key": "uk"
+        },
+        {
+          "name": "Costo",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "DiasEstimados",
+          "type": "tinyint"
+        },
+        {
+          "name": "Activo",
+          "type": "bit"
+        },
+        {
+          "name": "RequiereSucursal",
+          "type": "bit"
+        }
+      ],
+      "row": 3,
+      "col": 2
+    },
+    {
+      "id": "EstadoPedido",
+      "label": "EstadoPedido",
+      "tag": "Pedidos",
+      "attributes": [
+        {
+          "name": "IDEstadoPedido",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "Codigo",
+          "type": "nvarchar(30)",
+          "key": "uk"
+        },
+        {
+          "name": "Nombre",
+          "type": "nvarchar(100)"
+        },
+        {
+          "name": "EsFinal",
+          "type": "bit"
+        }
+      ],
+      "row": 3,
+      "col": 1
+    },
+    {
+      "id": "TransicionEstadoPedido",
+      "label": "TransicionEstadoPedido",
+      "tag": "Pedidos",
+      "attributes": [
+        {
+          "name": "IDTransicionEstadoPedido",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDEstadoOrigen",
+          "type": "int",
+          "key": "fk",
+          "references": "EstadoPedido.IDEstadoPedido"
+        },
+        {
+          "name": "IDEstadoDestino",
+          "type": "int",
+          "key": "fk",
+          "references": "EstadoPedido.IDEstadoPedido"
+        },
+        {
+          "name": "IDRol",
+          "type": "int",
+          "key": "fk",
+          "references": "Rol.IDRol"
+        }
+      ],
+      "row": 4,
+      "col": 1
+    },
+    {
+      "id": "Pedido",
+      "label": "Pedido",
+      "tag": "Pedidos",
+      "attributes": [
+        {
+          "name": "IDPedido",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "NumeroPedido",
+          "type": "nvarchar(20)",
+          "key": "uk"
+        },
+        {
+          "name": "ClaveIdempotencia",
+          "type": "uniqueidentifier",
+          "key": "uk"
+        },
+        {
+          "name": "HuellaSolicitud",
+          "type": "char(64)"
+        },
+        {
+          "name": "IDUsuario",
+          "type": "int",
+          "key": "fk",
+          "references": "Usuario.IDUsuario"
+        },
+        {
+          "name": "IDEstadoPedido",
+          "type": "int",
+          "key": "fk",
+          "references": "EstadoPedido.IDEstadoPedido"
+        },
+        {
+          "name": "IDDireccion",
+          "type": "int null",
+          "key": "fk",
+          "references": "Direccion.IDDireccion"
+        },
+        {
+          "name": "IDSucursal",
+          "type": "int null",
+          "key": "fk",
+          "references": "Sucursal.IDSucursal"
+        },
+        {
+          "name": "RetiroEnSucursal",
+          "type": "bit",
+          "key": "fk",
+          "references": "MetodoEnvio.RequiereSucursal"
+        },
+        {
+          "name": "IDMetodoEnvio",
+          "type": "int",
+          "key": "fk",
+          "references": "MetodoEnvio.IDMetodoEnvio"
+        },
+        {
+          "name": "IDCupon",
+          "type": "int null",
+          "key": "fk",
+          "references": "Cupon.IDCupon"
+        },
+        {
+          "name": "DireccionEntrega",
+          "type": "nvarchar(800)"
+        },
+        {
+          "name": "Subtotal",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "Descuento",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "CostoEnvio",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "MontoIVA",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "Total",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "FechaCreacion",
+          "type": "datetime2"
+        }
+      ],
+      "row": 2,
+      "col": 2
+    },
+    {
+      "id": "PedidoDetalle",
+      "label": "PedidoDetalle",
+      "tag": "Pedidos",
+      "attributes": [
+        {
+          "name": "IDPedidoDetalle",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDPedido",
+          "type": "int",
+          "key": "fk",
+          "references": "Pedido.IDPedido"
+        },
+        {
+          "name": "IDVariante",
+          "type": "int",
+          "key": "fk",
+          "references": "Variante.IDVariante"
+        },
+        {
+          "name": "SKU",
+          "type": "nvarchar(50)"
+        },
+        {
+          "name": "NombreProducto",
+          "type": "nvarchar(150)"
+        },
+        {
+          "name": "DescripcionVariante",
+          "type": "nvarchar(200)"
+        },
+        {
+          "name": "Cantidad",
+          "type": "int"
+        },
+        {
+          "name": "PrecioUnitario",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "DescuentoLinea",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "Subtotal",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "CantidadDevuelta",
+          "type": "int"
+        }
+      ],
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "Pago",
+      "label": "Pago",
+      "tag": "Pedidos",
+      "attributes": [
+        {
+          "name": "IDPago",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDPedido",
+          "type": "int",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "Pedido.IDPedido"
+        },
+        {
+          "name": "MetodoPago",
+          "type": "nvarchar(20)"
+        },
+        {
+          "name": "Monto",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "Estado",
+          "type": "nvarchar(20)"
+        },
+        {
+          "name": "ReferenciaTransaccion",
+          "type": "nvarchar(100)"
+        },
+        {
+          "name": "Fecha",
+          "type": "datetime2"
+        }
+      ],
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "HistorialEstadoPedido",
+      "label": "HistorialEstadoPedido",
+      "tag": "Pedidos",
+      "attributes": [
+        {
+          "name": "IDHistorialEstadoPedido",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDPedido",
+          "type": "int",
+          "key": "fk",
+          "references": "Pedido.IDPedido"
+        },
+        {
+          "name": "IDEstadoAnterior",
+          "type": "int null",
+          "key": "fk",
+          "references": "EstadoPedido.IDEstadoPedido"
+        },
+        {
+          "name": "IDEstadoNuevo",
+          "type": "int",
+          "key": "fk",
+          "references": "EstadoPedido.IDEstadoPedido"
+        },
+        {
+          "name": "IDUsuario",
+          "type": "int",
+          "key": "fk",
+          "references": "Usuario.IDUsuario"
+        },
+        {
+          "name": "Comentario",
+          "type": "nvarchar(300) null"
+        },
+        {
+          "name": "Fecha",
+          "type": "datetime2"
+        }
+      ],
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "Devolucion",
+      "label": "Devolucion",
+      "tag": "Pedidos",
+      "attributes": [
+        {
+          "name": "IDDevolucion",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDPedido",
+          "type": "int",
+          "key": "fk",
+          "references": "Pedido.IDPedido"
+        },
+        {
+          "name": "IDUsuario",
+          "type": "int",
+          "key": "fk",
+          "references": "Usuario.IDUsuario"
+        },
+        {
+          "name": "Tipo",
+          "type": "nvarchar(10)"
+        },
+        {
+          "name": "Motivo",
+          "type": "nvarchar(300)"
+        },
+        {
+          "name": "MontoReembolso",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "Fecha",
+          "type": "datetime2"
+        }
+      ],
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "DevolucionDetalle",
+      "label": "DevolucionDetalle",
+      "tag": "Pedidos",
+      "attributes": [
+        {
+          "name": "IDDevolucionDetalle",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "IDDevolucion",
+          "type": "int",
+          "key": "fk",
+          "references": "Devolucion.IDDevolucion"
+        },
+        {
+          "name": "IDPedido",
+          "type": "int",
+          "key": "fk",
+          "references": "Devolucion.IDPedido"
+        },
+        {
+          "name": "IDPedidoDetalle",
+          "type": "int",
+          "key": "fk",
+          "references": "PedidoDetalle.IDPedidoDetalle"
+        },
+        {
+          "name": "Cantidad",
+          "type": "int"
+        },
+        {
+          "name": "MontoReembolso",
+          "type": "decimal(12,2)"
+        }
+      ],
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "Bitacora",
+      "label": "Bitacora",
+      "tag": "Auditoría",
+      "attributes": [
+        {
+          "name": "IDBitacora",
+          "type": "bigint",
+          "key": "pk"
+        },
+        {
+          "name": "IDUsuario",
+          "type": "int",
+          "key": "fk",
+          "references": "Usuario.IDUsuario"
+        },
+        {
+          "name": "Modulo",
+          "type": "nvarchar(50)"
+        },
+        {
+          "name": "Entidad",
+          "type": "nvarchar(50)"
+        },
+        {
+          "name": "IDRegistro",
+          "type": "int"
+        },
+        {
+          "name": "Accion",
+          "type": "nvarchar(20)"
+        },
+        {
+          "name": "ValorAnterior",
+          "type": "nvarchar(max) null"
+        },
+        {
+          "name": "ValorNuevo",
+          "type": "nvarchar(max) null"
+        },
+        {
+          "name": "Fecha",
+          "type": "datetime2"
+        }
+      ],
+      "row": 4,
+      "col": 0
+    },
+    {
+      "id": "Configuracion",
+      "label": "Configuracion",
+      "tag": "Auditoría",
+      "attributes": [
+        {
+          "name": "IDConfiguracion",
+          "type": "int",
+          "key": "pk"
+        },
+        {
+          "name": "Clave",
+          "type": "nvarchar(50)",
+          "key": "uk"
+        },
+        {
+          "name": "Valor",
+          "type": "nvarchar(200)"
+        },
+        {
+          "name": "Descripcion",
+          "type": "nvarchar(300) null"
+        }
+      ],
+      "row": 5,
+      "col": 0
+    }
+  ],
+  "relationships": [
+    {
+      "id": "FK_Usuario_Rol",
+      "from": "Rol",
+      "to": "Usuario",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_TransicionEstadoPedido_Rol",
+      "from": "Rol",
+      "to": "TransicionEstadoPedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Direccion_Usuario",
+      "from": "Usuario",
+      "to": "Direccion",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_TarjetaGuardada_Usuario",
+      "from": "Usuario",
+      "to": "TarjetaGuardada",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Producto_Categoria",
+      "from": "Categoria",
+      "to": "Producto",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_ProductoImagen_Producto",
+      "from": "Producto",
+      "to": "ProductoImagen",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Variante_Producto",
+      "from": "Producto",
+      "to": "Variante",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "FK_ValorAtributo_Atributo",
+      "from": "Atributo",
+      "to": "ValorAtributo",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_VarianteValorAtributo_Variante",
+      "from": "Variante",
+      "to": "VarianteValorAtributo",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_VarianteValorAtributo_ValorAtributo",
+      "from": "ValorAtributo",
+      "to": "VarianteValorAtributo",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_MovimientoInventario_Variante",
+      "from": "Variante",
+      "to": "MovimientoInventario",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_MovimientoInventario_TipoMovimientoInventario",
+      "from": "TipoMovimientoInventario",
+      "to": "MovimientoInventario",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_MovimientoInventario_Usuario",
+      "from": "Usuario",
+      "to": "MovimientoInventario",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_MovimientoInventario_Pedido",
+      "from": "Pedido",
+      "to": "MovimientoInventario",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "fromOptional": true,
+      "toOptional": true
+    },
+    {
+      "id": "FK_MovimientoInventario_Devolucion",
+      "from": "Devolucion",
+      "to": "MovimientoInventario",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "fromOptional": true,
+      "toOptional": true
+    },
+    {
+      "id": "FK_ReservaExistencia_Carrito",
+      "from": "Carrito",
+      "to": "ReservaExistencia",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_ReservaExistencia_Variante",
+      "from": "Variante",
+      "to": "ReservaExistencia",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Carrito_Usuario",
+      "from": "Usuario",
+      "to": "Carrito",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "fromOptional": true,
+      "toOptional": true
+    },
+    {
+      "id": "FK_CarritoDetalle_Carrito",
+      "from": "Carrito",
+      "to": "CarritoDetalle",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_CarritoDetalle_Variante",
+      "from": "Variante",
+      "to": "CarritoDetalle",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Carrito_Cupon",
+      "from": "Cupon",
+      "to": "Carrito",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "fromOptional": true,
+      "toOptional": true
+    },
+    {
+      "id": "FK_Cupon_Categoria",
+      "from": "Categoria",
+      "to": "Cupon",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "fromOptional": true,
+      "toOptional": true
+    },
+    {
+      "id": "FK_UsoCupon_Cupon",
+      "from": "Cupon",
+      "to": "UsoCupon",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_UsoCupon_Usuario",
+      "from": "Usuario",
+      "to": "UsoCupon",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_UsoCupon_Pedido",
+      "from": "Pedido",
+      "to": "UsoCupon",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Pedido_Usuario",
+      "from": "Usuario",
+      "to": "Pedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Pedido_EstadoPedido",
+      "from": "EstadoPedido",
+      "to": "Pedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Pedido_Direccion",
+      "from": "Direccion",
+      "to": "Pedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "fromOptional": true,
+      "toOptional": true
+    },
+    {
+      "id": "FK_Pedido_Sucursal",
+      "from": "Sucursal",
+      "to": "Pedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "fromOptional": true,
+      "toOptional": true
+    },
+    {
+      "id": "FK_Pedido_MetodoEnvio",
+      "from": "MetodoEnvio",
+      "to": "Pedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Pedido_Cupon",
+      "from": "Cupon",
+      "to": "Pedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "fromOptional": true,
+      "toOptional": true
+    },
+    {
+      "id": "FK_PedidoDetalle_Pedido",
+      "from": "Pedido",
+      "to": "PedidoDetalle",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "FK_PedidoDetalle_Variante",
+      "from": "Variante",
+      "to": "PedidoDetalle",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Pago_Pedido",
+      "from": "Pedido",
+      "to": "Pago",
+      "fromCardinality": "one",
+      "toCardinality": "one"
+    },
+    {
+      "id": "FK_TransicionEstadoPedido_EstadoOrigen",
+      "from": "EstadoPedido",
+      "to": "TransicionEstadoPedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true,
+      "label": "origen"
+    },
+    {
+      "id": "FK_TransicionEstadoPedido_EstadoDestino",
+      "from": "EstadoPedido",
+      "to": "TransicionEstadoPedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true,
+      "label": "destino"
+    },
+    {
+      "id": "FK_HistorialEstadoPedido_Pedido",
+      "from": "Pedido",
+      "to": "HistorialEstadoPedido",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "FK_HistorialEstadoPedido_EstadoAnterior",
+      "from": "EstadoPedido",
+      "to": "HistorialEstadoPedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "fromOptional": true,
+      "toOptional": true,
+      "label": "anterior"
+    },
+    {
+      "id": "FK_HistorialEstadoPedido_EstadoNuevo",
+      "from": "EstadoPedido",
+      "to": "HistorialEstadoPedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true,
+      "label": "nuevo"
+    },
+    {
+      "id": "FK_HistorialEstadoPedido_Usuario",
+      "from": "Usuario",
+      "to": "HistorialEstadoPedido",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Devolucion_Pedido",
+      "from": "Pedido",
+      "to": "Devolucion",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Devolucion_Usuario",
+      "from": "Usuario",
+      "to": "Devolucion",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_DevolucionDetalle_Devolucion",
+      "from": "Devolucion",
+      "to": "DevolucionDetalle",
+      "fromCardinality": "one",
+      "toCardinality": "many"
+    },
+    {
+      "id": "FK_DevolucionDetalle_PedidoDetalle",
+      "from": "PedidoDetalle",
+      "to": "DevolucionDetalle",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "FK_Bitacora_Usuario",
+      "from": "Usuario",
+      "to": "Bitacora",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true,
+      "fromSide": "top",
+      "toSide": "left"
+    }
+  ]
+}

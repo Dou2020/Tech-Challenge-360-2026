@@ -1,2 +1,4 @@
 # Los scripts se ejecutan dentro de contenedores Linux: siempre con saltos de línea LF.
 *.sh text eol=lf
+# Visores generados con ARchify: no cuentan en las estadísticas de lenguajes de GitHub.
+diagramas/*.html linguist-generated
