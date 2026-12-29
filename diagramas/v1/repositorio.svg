@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 839 1151" role="img" lang="es" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-tree-ui="" data-tree-direction="right" data-reader-fit="intrinsic-height" data-reader-min-text="10" style="--flow-cycle: 8.963s; width: 839px; height: 1151px; min-width: 0px;" width="839" height="1151" xmlns="http://www.w3.org/2000/svg"><style>
+<svg viewBox="0 0 839 1400" role="img" lang="es" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-tree-ui="" data-tree-direction="right" data-reader-fit="intrinsic-height" data-reader-min-text="10" style="--flow-cycle: 8.963s; width: 839px; height: 1400px; min-width: 0px;" width="839" height="1400" xmlns="http://www.w3.org/2000/svg"><style>
 /*
 JetBrains Mono variable WOFF2 subsets from Google Fonts service revision v24.
 These fixed bytes are shared by the viewer and its SVG/raster exports.
@@ -719,22 +719,66 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-comet-14 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2.434% { opacity: var(--flow-peak, 0.9); }
-  30.428% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  33.673%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+  1.704% { opacity: var(--flow-peak, 0.9); }
+  8.52% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  11.765%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
 @keyframes archify-relay-wake-14 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  30.428% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  48.684%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+  8.52% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  26.776%, 100% { stroke-dashoffset: 0px; opacity: 0; }
 }
 @keyframes archify-relay-comet-15 { 
+  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  1.772% { opacity: var(--flow-peak, 0.9); }
+  8.862% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  12.107%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+}
+@keyframes archify-relay-wake-15 { 
+  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  8.862% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  27.118%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+}
+@keyframes archify-relay-comet-16 { 
+  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  2.434% { opacity: var(--flow-peak, 0.9); }
+  14.875% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  18.12%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+}
+@keyframes archify-relay-wake-16 { 
+  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  14.875% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  33.131%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+}
+@keyframes archify-relay-comet-17 { 
   0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   2.434% { opacity: var(--flow-peak, 0.9); }
   30.428% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
   33.673%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
 }
-@keyframes archify-relay-wake-15 { 
+@keyframes archify-relay-wake-17 { 
+  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  30.428% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  48.684%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+}
+@keyframes archify-relay-comet-18 { 
+  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  2.434% { opacity: var(--flow-peak, 0.9); }
+  30.428% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  33.673%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+}
+@keyframes archify-relay-wake-18 { 
+  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  30.428% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
+  48.684%, 100% { stroke-dashoffset: 0px; opacity: 0; }
+}
+@keyframes archify-relay-comet-19 { 
+  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  2.434% { opacity: var(--flow-peak, 0.9); }
+  30.428% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
+  33.673%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
+}
+@keyframes archify-relay-wake-19 { 
   0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
   30.428% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
   48.684%, 100% { stroke-dashoffset: 0px; opacity: 0; }
@@ -789,57 +833,81 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
 }
 @keyframes archify-relay-node-8 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
+  30.428% { filter: var(--ambient-node-base-filter, none); }
+  32.862%, 38.948% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  54.77% { filter: var(--ambient-node-base-filter, none); }
+}
+@keyframes archify-relay-node-9 { 
+  0%, 100% { filter: var(--ambient-node-base-filter, none); }
   19.068% { filter: var(--ambient-node-base-filter, none); }
   21.502%, 27.588% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   43.41% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-9 { 
+@keyframes archify-relay-node-10 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   19.41% { filter: var(--ambient-node-base-filter, none); }
   21.844%, 27.93% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   43.752% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-10 { 
+@keyframes archify-relay-node-11 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   25.423% { filter: var(--ambient-node-base-filter, none); }
   27.857%, 33.943% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   49.765% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-11 { 
+@keyframes archify-relay-node-12 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   31.436% { filter: var(--ambient-node-base-filter, none); }
   33.87%, 39.956% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   55.778% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-12 { 
+@keyframes archify-relay-node-13 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   31.778% { filter: var(--ambient-node-base-filter, none); }
   34.212%, 40.298% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   56.12% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-13 { 
+@keyframes archify-relay-node-14 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   40.976% { filter: var(--ambient-node-base-filter, none); }
   43.41%, 49.496% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   65.318% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-14 { 
+@keyframes archify-relay-node-15 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   41.318% { filter: var(--ambient-node-base-filter, none); }
   43.752%, 49.838% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   65.66% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-15 { 
+@keyframes archify-relay-node-16 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   47.331% { filter: var(--ambient-node-base-filter, none); }
   49.765%, 55.851% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   71.673% { filter: var(--ambient-node-base-filter, none); }
 }
-@keyframes archify-relay-node-16 { 
+@keyframes archify-relay-node-17 { 
   0%, 100% { filter: var(--ambient-node-base-filter, none); }
   53.344% { filter: var(--ambient-node-base-filter, none); }
   55.778%, 61.864% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
   77.686% { filter: var(--ambient-node-base-filter, none); }
+}
+@keyframes archify-relay-node-18 { 
+  0%, 100% { filter: var(--ambient-node-base-filter, none); }
+  40.976% { filter: var(--ambient-node-base-filter, none); }
+  43.41%, 49.496% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  65.318% { filter: var(--ambient-node-base-filter, none); }
+}
+@keyframes archify-relay-node-19 { 
+  0%, 100% { filter: var(--ambient-node-base-filter, none); }
+  41.318% { filter: var(--ambient-node-base-filter, none); }
+  43.752%, 49.838% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  65.66% { filter: var(--ambient-node-base-filter, none); }
+}
+@keyframes archify-relay-node-20 { 
+  0%, 100% { filter: var(--ambient-node-base-filter, none); }
+  47.331% { filter: var(--ambient-node-base-filter, none); }
+  49.765%, 55.851% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
+  71.673% { filter: var(--ambient-node-base-filter, none); }
 }
 svg[data-tree-ui] .tree-hue-root { --tree-hue: var(--text-muted); --tree-wash: transparent; }
 svg[data-tree-ui] .tree-hue-backend { --tree-hue: var(--backend-stroke); --tree-wash: var(--backend-fill); }
@@ -886,7 +954,7 @@ svg[data-tree-ui] [data-node-id][data-emphasis] &gt; :is(.tree-root, .tree-branc
 svg[data-theme="light"] { --bg: #f4f5f7; --grid: #e9edf2; --canvas-dot: #e2e7ec; --text: #111827; --text-muted: #5b6474; --text-dim: #9aa3b2; --text-faint: #6b7280; --text-heading: color-mix(in srgb, #5b6474 70%, #111827); --panel: #ffffff; --panel-border: #e5e7eb; --lane-fill: rgba(248, 250, 252, 0.65); --lane-stroke: #cbd5e1; --arrow: #64748b; --arrow-emphasis: #059669; --arrow-security: #b43b57; --arrow-dashed: #6d4fc2; --edge-label: #5b6474; --mask: #ffffff; --sigil-fill-mix: 11%; --sigil-stroke-mix: 88%; --frontend-fill: rgba(34, 211, 238, 0.15); --frontend-stroke: #0891b2; --backend-fill: rgba(52, 211, 153, 0.18); --backend-stroke: #059669; --database-fill: rgba(167, 139, 250, 0.2); --database-stroke: #7c3aed; --cloud-fill: rgba(251, 191, 36, 0.18); --cloud-stroke: #d97706; --security-fill: rgba(251, 113, 133, 0.15); --security-stroke: #e11d48; --messagebus-fill: rgba(251, 146, 60, 0.15); --messagebus-stroke: #ea580c; --external-fill: rgba(148, 163, 184, 0.18); --external-stroke: #64748b; --frontend-card-fill: color-mix(in srgb, #0891b2 6%, #ffffff); --backend-card-fill: color-mix(in srgb, #059669 6%, #ffffff); --database-card-fill: color-mix(in srgb, #7c3aed 5%, #ffffff); --cloud-card-fill: color-mix(in srgb, #d97706 5%, #ffffff); --security-card-fill: color-mix(in srgb, #e11d48 5%, #ffffff); --messagebus-card-fill: color-mix(in srgb, #ea580c 6%, #ffffff); --external-card-fill: color-mix(in srgb, #64748b 6%, #ffffff); --toolbar-bg: rgba(255, 255, 255, 0.92); --toolbar-border: #cbd5e1; --toolbar-text: #334155; --toolbar-hover: #ffffff; --toolbar-menu-bg: #ffffff; --reader-accent: #077f9c; --sketch-region-fill: ; --sketch-region-stroke: ; --sketch-sg-fill: ; --sketch-sg-stroke: ; --sketch-hachure-opacity: ; --sketch-hachure-fill-opacity: ; --sketch-hachure-extra-display: ; --sketch-hachure-extra-fill-opacity: ; --sketch-edge-width: ; --sketch-soft-shadow-color: ; --sketch-soft-shadow-opacity: ; --sketch-shadow: ; --sketch-ink: ; --archify-active-label-clip: ; --archify-read-pill: ; --flow-cycle: ; --flow-halo-peak: ; --flow-glow-peak: ; --flow-tail-peak: ; --flow-head-peak: ; --flow-wake-peak: ; --flow-ripple-peak: ; --flow-peak: ; --tree-hue: ; --tree-wash: ; }
 svg[data-theme="dark"] { --bg: #020617; --grid: #1e293b; --canvas-dot: rgba(148, 163, 184, 0.16); --text: #ffffff; --text-muted: #94a3b8; --text-dim: #475569; --text-faint: #7d8da1; --text-heading: color-mix(in srgb, #94a3b8 70%, #ffffff); --panel: rgba(15, 23, 42, 0.5); --panel-border: #1e293b; --lane-fill: rgba(15, 23, 42, 0.22); --lane-stroke: #334155; --arrow: #94a3b8; --arrow-emphasis: #34d399; --arrow-security: #e28295; --arrow-dashed: #9d8df1; --edge-label: #94a3b8; --mask: #0f172a; --sigil-fill-mix: 25%; --sigil-stroke-mix: 95%; --frontend-fill: rgba(8, 51, 68, 0.4); --frontend-stroke: #22d3ee; --backend-fill: rgba(6, 78, 59, 0.4); --backend-stroke: #34d399; --database-fill: rgba(76, 29, 149, 0.4); --database-stroke: #a78bfa; --cloud-fill: rgba(120, 53, 15, 0.3); --cloud-stroke: #fbbf24; --security-fill: rgba(136, 19, 55, 0.4); --security-stroke: #fb7185; --messagebus-fill: rgba(251, 146, 60, 0.3); --messagebus-stroke: #fb923c; --external-fill: rgba(30, 41, 59, 0.5); --external-stroke: #94a3b8; --frontend-card-fill: rgba(8, 51, 68, 0.4); --backend-card-fill: rgba(6, 78, 59, 0.4); --database-card-fill: rgba(76, 29, 149, 0.4); --cloud-card-fill: rgba(120, 53, 15, 0.3); --security-card-fill: rgba(136, 19, 55, 0.4); --messagebus-card-fill: rgba(251, 146, 60, 0.3); --external-card-fill: rgba(30, 41, 59, 0.5); --toolbar-bg: rgba(15, 23, 42, 0.8); --toolbar-border: #334155; --toolbar-text: #e2e8f0; --toolbar-hover: rgba(15, 23, 42, 0.95); --toolbar-menu-bg: #0f172a; --reader-accent: #077f9c; --sketch-region-fill: ; --sketch-region-stroke: ; --sketch-sg-fill: ; --sketch-sg-stroke: ; --sketch-hachure-opacity: ; --sketch-hachure-fill-opacity: ; --sketch-hachure-extra-display: ; --sketch-hachure-extra-fill-opacity: ; --sketch-edge-width: ; --sketch-soft-shadow-color: ; --sketch-soft-shadow-opacity: ; --sketch-shadow: ; --sketch-ink: ; --archify-active-label-clip: ; --archify-read-pill: ; --flow-cycle: ; --flow-halo-peak: ; --flow-glow-peak: ; --flow-tail-peak: ; --flow-head-peak: ; --flow-wake-peak: ; --flow-ripple-peak: ; --flow-peak: ; --tree-hue: ; --tree-wash: ; }
 rect.c-bg-rect { fill: var(--bg); }
-</style><rect x="0" y="0" width="839" height="1151" class="c-bg-rect"/><metadata id="archify-software-notices">NOTICE
+</style><rect x="0" y="0" width="839" height="1400" class="c-bg-rect"/><metadata id="archify-software-notices">NOTICE
 Archify
 Copyright (c) 2026 tt-a1i (Archify)
 Copyright (c) 2025 Cocoon AI
@@ -1346,22 +1414,29 @@ opened. The complete license is preserved in
         <path data-edge-from="db" data-edge-to="db_init" data-edge-key="10" data-tree-ancestors="db repo" data-composition-points="467,508.5;491,508.5;491,674.5;515,674.5" d="M 467 508.5 L 479.48 508.5 Q 491 508.5 491 520.02 L 491 662.98 Q 491 674.5 502.52 674.5 L 515 674.5" class="a-default tree-edge tree-edge-hued tree-hue-cloud" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
         <path data-edge-from="db" data-edge-to="db_script" data-edge-key="11" data-tree-ancestors="db repo" data-composition-points="467,508.5;491,508.5;491,757.5;515,757.5" d="M 467 508.5 L 479.48 508.5 Q 491 508.5 491 520.02 L 491 745.98 Q 491 757.5 502.52 757.5 L 515 757.5" class="a-default tree-edge tree-edge-hued tree-hue-cloud" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
         <path data-edge-from="repo" data-edge-to="dia" data-edge-key="12" data-tree-ancestors="repo" data-composition-points="192,93.5;216,93.5;216,840.5;240,840.5" d="M 192 93.5 L 204.48 93.5 Q 216 93.5 216 105.02 L 216 828.98 Q 216 840.5 227.52 840.5 L 240 840.5" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
-        <path data-edge-from="repo" data-edge-to="compose" data-edge-key="13" data-tree-ancestors="repo" data-composition-points="192,93.5;216,93.5;216,923.5;240,923.5" d="M 192 93.5 L 204.48 93.5 Q 216 93.5 216 105.02 L 216 911.98 Q 216 923.5 227.52 923.5 L 240 923.5" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
-        <path data-edge-from="repo" data-edge-to="gh" data-edge-key="14" data-tree-ancestors="repo" data-composition-points="192,93.5;216,93.5;216,1006.5;240,1006.5" d="M 192 93.5 L 204.48 93.5 Q 216 93.5 216 105.02 L 216 994.98 Q 216 1006.5 227.52 1006.5 L 240 1006.5" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
-        <path data-edge-from="repo" data-edge-to="cf" data-edge-key="15" data-tree-ancestors="repo" data-composition-points="192,93.5;216,93.5;216,1089.5;240,1089.5" d="M 192 93.5 L 204.48 93.5 Q 216 93.5 216 105.02 L 216 1077.98 Q 216 1089.5 227.52 1089.5 L 240 1089.5" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
+        <path data-edge-from="repo" data-edge-to="docs" data-edge-key="13" data-tree-ancestors="repo" data-composition-points="192,93.5;216,93.5;216,923.5;240,923.5" d="M 192 93.5 L 204.48 93.5 Q 216 93.5 216 105.02 L 216 911.98 Q 216 923.5 227.52 923.5 L 240 923.5" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
+        <path data-edge-from="docs" data-edge-to="docs_usuario" data-edge-key="14" data-tree-ancestors="docs repo" data-composition-points="467,923.5;515,923.5" d="M 467 923.5 L 515 923.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="docs" data-edge-to="docs_tecnico" data-edge-key="15" data-tree-ancestors="docs repo" data-composition-points="467,923.5;491,923.5;491,1006.5;515,1006.5" d="M 467 923.5 L 479.48 923.5 Q 491 923.5 491 935.02 L 491 994.98 Q 491 1006.5 502.52 1006.5 L 515 1006.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="docs" data-edge-to="docs_marco" data-edge-key="16" data-tree-ancestors="docs repo" data-composition-points="467,923.5;491,923.5;491,1089.5;515,1089.5" d="M 467 923.5 L 479.48 923.5 Q 491 923.5 491 935.02 L 491 1077.98 Q 491 1089.5 502.52 1089.5 L 515 1089.5" class="a-default tree-edge tree-edge-hued tree-hue-messagebus" data-animate="edge" style="--step: 2;" stroke-width="1.5"/>
+        <path data-edge-from="repo" data-edge-to="compose" data-edge-key="17" data-tree-ancestors="repo" data-composition-points="192,93.5;216,93.5;216,1172.5;240,1172.5" d="M 192 93.5 L 204.48 93.5 Q 216 93.5 216 105.02 L 216 1160.98 Q 216 1172.5 227.52 1172.5 L 240 1172.5" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
+        <path data-edge-from="repo" data-edge-to="gh" data-edge-key="18" data-tree-ancestors="repo" data-composition-points="192,93.5;216,93.5;216,1255.5;240,1255.5" d="M 192 93.5 L 204.48 93.5 Q 216 93.5 216 105.02 L 216 1243.98 Q 216 1255.5 227.52 1255.5 L 240 1255.5" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
+        <path data-edge-from="repo" data-edge-to="cf" data-edge-key="19" data-tree-ancestors="repo" data-composition-points="192,93.5;216,93.5;216,1338.5;240,1338.5" d="M 192 93.5 L 204.48 93.5 Q 216 93.5 216 105.02 L 216 1326.98 Q 216 1338.5 227.52 1338.5 L 240 1338.5" class="a-default tree-edge tree-edge-trunk" data-animate="edge" style="--step: 1;" stroke-width="1.8"/>
         <g data-graph-role="connector-junctions" aria-hidden="true" pointer-events="none">
-          <circle data-connector-junction="branch" data-junction-keys="0 4 7 12 13 14 15" data-junction-vertex="216 93.5" data-junction-back="1 0" data-junction-limit="24" data-tree-ancestors="repo" cx="204.48" cy="93.5" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
-          <circle data-connector-junction="branch" data-junction-keys="4 7 12 13 14 15" data-junction-vertex="216 342.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="330.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
-          <circle data-connector-junction="branch" data-junction-keys="7 12 13 14 15" data-junction-vertex="216 508.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="496.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
-          <circle data-connector-junction="branch" data-junction-keys="12 13 14 15" data-junction-vertex="216 840.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="828.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
-          <circle data-connector-junction="branch" data-junction-keys="13 14 15" data-junction-vertex="216 923.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="911.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
-          <circle data-connector-junction="branch" data-junction-keys="14 15" data-junction-vertex="216 1006.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="994.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="0 4 7 12 13 17 18 19" data-junction-vertex="216 93.5" data-junction-back="1 0" data-junction-limit="24" data-tree-ancestors="repo" cx="204.48" cy="93.5" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="4 7 12 13 17 18 19" data-junction-vertex="216 342.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="330.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="7 12 13 17 18 19" data-junction-vertex="216 508.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="496.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="12 13 17 18 19" data-junction-vertex="216 840.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="828.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="13 17 18 19" data-junction-vertex="216 923.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="911.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="17 18 19" data-junction-vertex="216 1172.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="1160.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="18 19" data-junction-vertex="216 1255.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="repo" cx="216" cy="1243.98" r="3.2" class="tree-junction-trunk" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
           <circle data-connector-junction="branch" data-junction-keys="1 2 3" data-junction-vertex="491 93.5" data-junction-back="1 0" data-junction-limit="24" data-tree-ancestors="be repo" cx="479.48" cy="93.5" r="3.2" class="tree-junction-hued tree-hue-backend" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
           <circle data-connector-junction="branch" data-junction-keys="2 3" data-junction-vertex="491 176.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="be repo" cx="491" cy="164.98" r="3.2" class="tree-junction-hued tree-hue-backend" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
           <circle data-connector-junction="branch" data-junction-keys="5 6" data-junction-vertex="491 342.5" data-junction-back="1 0" data-junction-limit="24" data-tree-ancestors="fe repo" cx="479.48" cy="342.5" r="3.2" class="tree-junction-hued tree-hue-database" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
           <circle data-connector-junction="branch" data-junction-keys="8 9 10 11" data-junction-vertex="491 508.5" data-junction-back="1 0" data-junction-limit="24" data-tree-ancestors="db repo" cx="479.48" cy="508.5" r="3.2" class="tree-junction-hued tree-hue-cloud" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
           <circle data-connector-junction="branch" data-junction-keys="9 10 11" data-junction-vertex="491 591.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="db repo" cx="491" cy="579.98" r="3.2" class="tree-junction-hued tree-hue-cloud" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
           <circle data-connector-junction="branch" data-junction-keys="10 11" data-junction-vertex="491 674.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="db repo" cx="491" cy="662.98" r="3.2" class="tree-junction-hued tree-hue-cloud" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="14 15 16" data-junction-vertex="491 923.5" data-junction-back="1 0" data-junction-limit="24" data-tree-ancestors="docs repo" cx="479.48" cy="923.5" r="3.2" class="tree-junction-hued tree-hue-messagebus" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
+          <circle data-connector-junction="branch" data-junction-keys="15 16" data-junction-vertex="491 1006.5" data-junction-back="0 1" data-junction-limit="24" data-tree-ancestors="docs repo" cx="491" cy="994.98" r="3.2" class="tree-junction-hued tree-hue-messagebus" stroke="var(--mask)" stroke-width="3.6" paint-order="stroke"/>
         </g>
 
         <!-- Nodes -->
@@ -1389,7 +1464,7 @@ opened. The complete license is preserved in
           <title>src/ · módulos por capas y código común · Hoja</title>
 
           <rect x="515" y="64" width="280" height="59" rx="10" class="c-mask"/>
-          <rect x="515" y="64" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-8;" stroke-width="1"/>
+          <rect x="515" y="64" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-9;" stroke-width="1"/>
 
           <circle cx="515" cy="93.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="88.5">src/</tspan></text>
@@ -1399,7 +1474,7 @@ opened. The complete license is preserved in
           <title>tests/ · unitarias e integración · Hoja</title>
 
           <rect x="515" y="147" width="280" height="59" rx="10" class="c-mask"/>
-          <rect x="515" y="147" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-9;" stroke-width="1"/>
+          <rect x="515" y="147" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-10;" stroke-width="1"/>
 
           <circle cx="515" cy="176.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="171.5">tests/</tspan></text>
@@ -1409,7 +1484,7 @@ opened. The complete license is preserved in
           <title>API.md · contrato de los endpoints · Hoja</title>
 
           <rect x="515" y="230" width="280" height="59" rx="10" class="c-mask"/>
-          <rect x="515" y="230" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-10;" stroke-width="1"/>
+          <rect x="515" y="230" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-11;" stroke-width="1"/>
 
           <circle cx="515" cy="259.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="254.5">API.md</tspan></text>
@@ -1429,7 +1504,7 @@ opened. The complete license is preserved in
           <title>src/ · páginas, componentes, hooks, servicios · Hoja</title>
 
           <rect x="515" y="313" width="280" height="59" rx="10" class="c-mask"/>
-          <rect x="515" y="313" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-11;" stroke-width="1"/>
+          <rect x="515" y="313" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-12;" stroke-width="1"/>
 
           <circle cx="515" cy="342.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="337.5">src/</tspan></text>
@@ -1439,7 +1514,7 @@ opened. The complete license is preserved in
           <title>nginx.conf · sirve la SPA y reenvía /api · Hoja</title>
 
           <rect x="515" y="396" width="280" height="59" rx="10" class="c-mask"/>
-          <rect x="515" y="396" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-12;" stroke-width="1"/>
+          <rect x="515" y="396" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-13;" stroke-width="1"/>
 
           <circle cx="515" cy="425.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="420.5">nginx.conf</tspan></text>
@@ -1459,7 +1534,7 @@ opened. The complete license is preserved in
           <title>scripts/ · 21 scripts numerados · Hoja</title>
 
           <rect x="515" y="479" width="280" height="59" rx="10" class="c-mask"/>
-          <rect x="515" y="479" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-13;" stroke-width="1"/>
+          <rect x="515" y="479" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-14;" stroke-width="1"/>
 
           <circle cx="515" cy="508.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="503.5">scripts/</tspan></text>
@@ -1469,7 +1544,7 @@ opened. The complete license is preserved in
           <title>pruebas/ · reglas de integridad · Hoja</title>
 
           <rect x="515" y="562" width="280" height="59" rx="10" class="c-mask"/>
-          <rect x="515" y="562" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-14;" stroke-width="1"/>
+          <rect x="515" y="562" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-15;" stroke-width="1"/>
 
           <circle cx="515" cy="591.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="586.5">pruebas/</tspan></text>
@@ -1479,7 +1554,7 @@ opened. The complete license is preserved in
           <title>docker-init.sh · ejecuta los scripts en orden · Hoja</title>
 
           <rect x="515" y="645" width="280" height="59" rx="10" class="c-mask"/>
-          <rect x="515" y="645" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-15;" stroke-width="1"/>
+          <rect x="515" y="645" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-16;" stroke-width="1"/>
 
           <circle cx="515" cy="674.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="669.5">docker-init.sh</tspan></text>
@@ -1489,7 +1564,7 @@ opened. The complete license is preserved in
           <title>script.sql · los mismos scripts en un archivo · Hoja</title>
 
           <rect x="515" y="728" width="280" height="59" rx="10" class="c-mask"/>
-          <rect x="515" y="728" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-16;" stroke-width="1"/>
+          <rect x="515" y="728" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-17;" stroke-width="1"/>
 
           <circle cx="515" cy="757.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
           <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="752.5">script.sql</tspan></text>
@@ -1505,46 +1580,86 @@ opened. The complete license is preserved in
           <text data-node-label="" x="353.5" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="353.5" y="835.5">diagramas/</tspan></text>
           <text x="353.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="353.5" y="854.5">v1/ y v2/ con sus fuentes</tspan></text>
         </g>
-        <g id="node-compose" data-node-id="compose" data-node-label="docker-compose.yml" tabindex="0" role="button" aria-label="Enfocar docker-compose.yml, base, Redis, correo, API y web, Hoja" aria-pressed="false" data-node-kind="external" data-node-sublabel="base, Redis, correo, API y web" data-node-context="Hoja" data-tree-depth="1" data-tree-ancestors="repo" class="tree-hue-messagebus">
-          <title>docker-compose.yml · base, Redis, correo, API y web · Hoja</title>
-
+        <g id="node-docs" data-node-id="docs" data-node-label="docs/" tabindex="0" role="button" aria-label="Enfocar docs/, manuales y teoría, Rama" aria-pressed="false" data-node-kind="backend" data-node-sublabel="manuales y teoría" data-node-context="Rama" data-tree-depth="1" data-tree-ancestors="repo" class="tree-hue-messagebus">
+          <title>docs/ · manuales y teoría · Rama</title>
+          <rect data-tree-stack="" x="245" y="899" width="227" height="59" rx="10" class="tree-stack-backend" stroke-width="1.2"/>
           <rect x="240" y="894" width="227" height="59" rx="10" class="c-mask"/>
-          <rect x="240" y="894" width="227" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-5;" stroke-width="1"/>
+          <rect x="240" y="894" width="227" height="59" rx="10" class="c-backend tree-branch" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-5;" stroke-width="1.2"/>
 
           <circle cx="240" cy="923.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
-          <text data-node-label="" x="353.5" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="353.5" y="918.5">docker-compose.yml</tspan></text>
-          <text x="353.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="353.5" y="937.5">base, Redis, correo, API y web</tspan></text>
+          <text data-node-label="" x="353.5" class="t-primary tree-label" font-size="13" font-weight="700" text-anchor="middle"><tspan x="353.5" y="918.5">docs/</tspan></text>
+          <text x="353.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="353.5" y="937.5">manuales y teoría</tspan></text>
         </g>
-        <g id="node-gh" data-node-id="gh" data-node-label=".github/" tabindex="0" role="button" aria-label="Enfocar .github/, CI: tipos, lint y pruebas, Hoja" aria-pressed="false" data-node-kind="external" data-node-sublabel="CI: tipos, lint y pruebas" data-node-context="Hoja" data-tree-depth="1" data-tree-ancestors="repo" class="tree-hue-external">
+        <g id="node-docs_usuario" data-node-id="docs_usuario" data-node-label="manual-usuario/" tabindex="0" role="button" aria-label="Enfocar manual-usuario/, cómo usar el sitio, por rol, Hoja" aria-pressed="false" data-node-kind="external" data-node-sublabel="cómo usar el sitio, por rol" data-node-context="Hoja" data-tree-depth="2" data-tree-ancestors="docs repo" class="tree-hue-messagebus">
+          <title>manual-usuario/ · cómo usar el sitio, por rol · Hoja</title>
+
+          <rect x="515" y="894" width="280" height="59" rx="10" class="c-mask"/>
+          <rect x="515" y="894" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-18;" stroke-width="1"/>
+
+          <circle cx="515" cy="923.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
+          <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="918.5">manual-usuario/</tspan></text>
+          <text x="655" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="655" y="937.5">cómo usar el sitio, por rol</tspan></text>
+        </g>
+        <g id="node-docs_tecnico" data-node-id="docs_tecnico" data-node-label="manual-tecnico/" tabindex="0" role="button" aria-label="Enfocar manual-tecnico/, instalar, operar y mantener, Hoja" aria-pressed="false" data-node-kind="external" data-node-sublabel="instalar, operar y mantener" data-node-context="Hoja" data-tree-depth="2" data-tree-ancestors="docs repo" class="tree-hue-messagebus">
+          <title>manual-tecnico/ · instalar, operar y mantener · Hoja</title>
+
+          <rect x="515" y="977" width="280" height="59" rx="10" class="c-mask"/>
+          <rect x="515" y="977" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-19;" stroke-width="1"/>
+
+          <circle cx="515" cy="1006.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
+          <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="1001.5">manual-tecnico/</tspan></text>
+          <text x="655" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="655" y="1020.5">instalar, operar y mantener</tspan></text>
+        </g>
+        <g id="node-docs_marco" data-node-id="docs_marco" data-node-label="marco-teorico/" tabindex="0" role="button" aria-label="Enfocar marco-teorico/, conceptos y fuentes, Hoja" aria-pressed="false" data-node-kind="external" data-node-sublabel="conceptos y fuentes" data-node-context="Hoja" data-tree-depth="2" data-tree-ancestors="docs repo" class="tree-hue-messagebus">
+          <title>marco-teorico/ · conceptos y fuentes · Hoja</title>
+
+          <rect x="515" y="1060" width="280" height="59" rx="10" class="c-mask"/>
+          <rect x="515" y="1060" width="280" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-20;" stroke-width="1"/>
+
+          <circle cx="515" cy="1089.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
+          <text data-node-label="" x="655" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="655" y="1084.5">marco-teorico/</tspan></text>
+          <text x="655" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="655" y="1103.5">conceptos y fuentes</tspan></text>
+        </g>
+        <g id="node-compose" data-node-id="compose" data-node-label="docker-compose.yml" tabindex="0" role="button" aria-label="Enfocar docker-compose.yml, base, Redis, correo, API y web, Hoja" aria-pressed="false" data-node-kind="external" data-node-sublabel="base, Redis, correo, API y web" data-node-context="Hoja" data-tree-depth="1" data-tree-ancestors="repo" class="tree-hue-external">
+          <title>docker-compose.yml · base, Redis, correo, API y web · Hoja</title>
+
+          <rect x="240" y="1143" width="227" height="59" rx="10" class="c-mask"/>
+          <rect x="240" y="1143" width="227" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-6;" stroke-width="1"/>
+
+          <circle cx="240" cy="1172.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
+          <text data-node-label="" x="353.5" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="353.5" y="1167.5">docker-compose.yml</tspan></text>
+          <text x="353.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="353.5" y="1186.5">base, Redis, correo, API y web</tspan></text>
+        </g>
+        <g id="node-gh" data-node-id="gh" data-node-label=".github/" tabindex="0" role="button" aria-label="Enfocar .github/, CI: tipos, lint y pruebas, Hoja" aria-pressed="false" data-node-kind="external" data-node-sublabel="CI: tipos, lint y pruebas" data-node-context="Hoja" data-tree-depth="1" data-tree-ancestors="repo" class="tree-hue-backend">
           <title>.github/ · CI: tipos, lint y pruebas · Hoja</title>
 
-          <rect x="240" y="977" width="227" height="59" rx="10" class="c-mask"/>
-          <rect x="240" y="977" width="227" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-6;" stroke-width="1"/>
+          <rect x="240" y="1226" width="227" height="59" rx="10" class="c-mask"/>
+          <rect x="240" y="1226" width="227" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-7;" stroke-width="1"/>
 
-          <circle cx="240" cy="1006.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
-          <text data-node-label="" x="353.5" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="353.5" y="1001.5">.github/</tspan></text>
-          <text x="353.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="353.5" y="1020.5">CI: tipos, lint y pruebas</tspan></text>
+          <circle cx="240" cy="1255.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
+          <text data-node-label="" x="353.5" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="353.5" y="1250.5">.github/</tspan></text>
+          <text x="353.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="353.5" y="1269.5">CI: tipos, lint y pruebas</tspan></text>
         </g>
-        <g id="node-cf" data-node-id="cf" data-node-label=".cloudflared/" tabindex="0" role="button" aria-label="Enfocar .cloudflared/, túnel de publicación, Hoja" aria-pressed="false" data-node-kind="external" data-node-sublabel="túnel de publicación" data-node-context="Hoja" data-tree-depth="1" data-tree-ancestors="repo" class="tree-hue-backend">
+        <g id="node-cf" data-node-id="cf" data-node-label=".cloudflared/" tabindex="0" role="button" aria-label="Enfocar .cloudflared/, túnel de publicación, Hoja" aria-pressed="false" data-node-kind="external" data-node-sublabel="túnel de publicación" data-node-context="Hoja" data-tree-depth="1" data-tree-ancestors="repo" class="tree-hue-database">
           <title>.cloudflared/ · túnel de publicación · Hoja</title>
 
-          <rect x="240" y="1060" width="227" height="59" rx="10" class="c-mask"/>
-          <rect x="240" y="1060" width="227" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-7;" stroke-width="1"/>
+          <rect x="240" y="1309" width="227" height="59" rx="10" class="c-mask"/>
+          <rect x="240" y="1309" width="227" height="59" rx="10" class="c-external tree-leaf" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-8;" stroke-width="1"/>
 
-          <circle cx="240" cy="1089.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
-          <text data-node-label="" x="353.5" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="353.5" y="1084.5">.cloudflared/</tspan></text>
-          <text x="353.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="353.5" y="1103.5">túnel de publicación</tspan></text>
+          <circle cx="240" cy="1338.5" r="2.6" class="tree-socket" stroke-width="1.4"/>
+          <text data-node-label="" x="353.5" class="t-primary tree-label" font-size="13" font-weight="560" text-anchor="middle"><tspan x="353.5" y="1333.5">.cloudflared/</tspan></text>
+          <text x="353.5" class="t-muted tree-sublabel" font-size="11" text-anchor="middle"><tspan x="353.5" y="1352.5">túnel de publicación</tspan></text>
         </g>
 
         <!-- Branch toggles -->
-        <g data-tree-toggle="repo" data-tree-count="16" data-tree-label-collapse="Contraer ShopCart/ (16 debajo)" data-tree-label-expand="Expandir ShopCart/ (16 ocultos)" role="button" tabindex="0" aria-expanded="true" aria-label="Contraer ShopCart/ (16 debajo)" class="tree-hue-root">
+        <g data-tree-toggle="repo" data-tree-count="20" data-tree-label-collapse="Contraer ShopCart/ (20 debajo)" data-tree-label-expand="Expandir ShopCart/ (20 ocultos)" role="button" tabindex="0" aria-expanded="true" aria-label="Contraer ShopCart/ (20 debajo)" class="tree-hue-root">
           <circle cx="192" cy="93.5" r="14.5" class="tree-toggle-hit"/>
           <circle cx="192" cy="93.5" r="7.5" class="tree-toggle-disc" stroke-width="1.2"/>
           <path class="tree-toggle-glyph" d="M 188.85 93.5 H 195.15" stroke-width="1.5" stroke-linecap="round"/>
           <path class="tree-toggle-glyph tree-toggle-plus" d="M 192 90.35 V 96.65" stroke-width="1.5" stroke-linecap="round"/>
           <g class="tree-toggle-count">
             <rect x="202.5" y="86" width="23.4" height="15" rx="7.5" class="tree-count-pill"/>
-            <text x="214.2" y="97.1" class="t-primary" font-size="10" font-weight="700" text-anchor="middle">16</text>
+            <text x="214.2" y="97.1" class="t-primary" font-size="10" font-weight="700" text-anchor="middle">20</text>
           </g>
         </g>
         <g data-tree-toggle="be" data-tree-count="3" data-tree-ancestors="repo" data-tree-label-collapse="Contraer Backend/ (3 debajo)" data-tree-label-expand="Expandir Backend/ (3 ocultos)" role="button" tabindex="0" aria-expanded="true" aria-label="Contraer Backend/ (3 debajo)" class="tree-hue-backend">
@@ -1575,6 +1690,16 @@ opened. The complete license is preserved in
           <g class="tree-toggle-count">
             <rect x="477.5" y="501" width="17.2" height="15" rx="7.5" class="tree-count-pill"/>
             <text x="486.1" y="512.1" class="t-primary" font-size="10" font-weight="700" text-anchor="middle">4</text>
+          </g>
+        </g>
+        <g data-tree-toggle="docs" data-tree-count="3" data-tree-ancestors="repo" data-tree-label-collapse="Contraer docs/ (3 debajo)" data-tree-label-expand="Expandir docs/ (3 ocultos)" role="button" tabindex="0" aria-expanded="true" aria-label="Contraer docs/ (3 debajo)" class="tree-hue-messagebus">
+          <circle cx="467" cy="923.5" r="14.5" class="tree-toggle-hit"/>
+          <circle cx="467" cy="923.5" r="7.5" class="tree-toggle-disc" stroke-width="1.2"/>
+          <path class="tree-toggle-glyph" d="M 463.85 923.5 H 470.15" stroke-width="1.5" stroke-linecap="round"/>
+          <path class="tree-toggle-glyph tree-toggle-plus" d="M 467 920.35 V 926.65" stroke-width="1.5" stroke-linecap="round"/>
+          <g class="tree-toggle-count">
+            <rect x="477.5" y="916" width="17.2" height="15" rx="7.5" class="tree-count-pill"/>
+            <text x="486.1" y="927.1" class="t-primary" font-size="10" font-weight="700" text-anchor="middle">3</text>
           </g>
         </g>
 

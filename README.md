@@ -28,6 +28,12 @@ Para iniciar sesión usa los usuarios de [Credenciales de prueba](#credenciales-
 10. [Base de datos](#base-de-datos) (detalle en [Database/README.md](Database/README.md))
 11. [Documentación de la API](#documentación-de-la-api)
 
+En [docs/](docs/README.md) hay tres documentos aparte:
+
+- [Manual de usuario](docs/manual-usuario/README.md): cómo usar el sitio como cliente, operador o administrador, con capturas.
+- [Manual técnico](docs/manual-tecnico/README.md): cómo instalar, configurar, operar, respaldar y mantener el sistema, con una sección por versión.
+- [Marco teórico](docs/marco-teorico/README.md): los conceptos en los que se apoya, con sus fuentes y una sección por versión.
+
 ---
 
 ## Stack
@@ -83,12 +89,16 @@ ShopCart/
 │   └── README.md   # Librerías, cómo ejecutarlo y estructura de carpetas
 ├── docker-compose.yml
 ├── .env.example    # Variables de docker compose
+├── docs/
+│   ├── manual-usuario/ # Cómo usar el sitio, un archivo por rol, con capturas
+│   ├── manual-tecnico/ # Instalación, operación y mantenimiento; v1/ y v2/ explican el backend de cada versión
+│   └── marco-teorico/  # Conceptos, glosario y referencias; v1/ y v2/ explican la arquitectura de cada versión
 ├── diagramas/      # Diagramas de cada versión: SVG, visor HTML y fuente JSON
 ├── ESTRUCTURA.md   # Estructura del proyecto por versión, con diagramas
 └── README.md
 ```
 
-[![Árbol del repositorio con Backend, Frontend, Database, diagramas, Docker Compose, CI y túnel](diagramas/v1/repositorio.svg)](diagramas/v1/repositorio.svg)
+[![Árbol del repositorio con Backend, Frontend, Database, diagramas, docs con el manual de usuario, el manual técnico y el marco teórico, Docker Compose, CI y túnel](diagramas/v1/repositorio.svg)](diagramas/v1/repositorio.svg)
 
 En [ESTRUCTURA.md](ESTRUCTURA.md#dónde-va-cada-cosa) está qué archivos se tocan para agregar un endpoint, una pantalla o un cambio de esquema.
 
@@ -214,7 +224,7 @@ El workflow `.github/workflows/ci-despliegue.yml` se ejecuta en cada pull reques
 
 Por ahora no hay despliegue automático. En el servidor se despliega a mano desde esta carpeta con `docker compose --env-file /opt/shopcart/.env --profile app up -d --build` (el `.env` del servidor vive fuera del repo; `db-init` actualiza la base existente con los scripts incrementales, sin `DB_RESET` y sin perder datos, así que conviene un respaldo antes: ver [Actualizar una base existente](Database/README.md#actualizar-una-base-existente)) y se comprueba que `/api/health` responda a través de nginx.
 
-El sitio se publica con un túnel de Cloudflare gestionado en el host (`cloudflared` como servicio de systemd), fuera de docker compose. Las copias de referencia de su configuración están en `.cloudflared/` y las credenciales del túnel nunca se versionan. En el `.env` del servidor, `APP_URL_PUBLICA` y `CORS_ORIGIN` llevan la URL pública del túnel, y `FRONTEND_PORT` y `BACKEND_PORT` deben coincidir con los puertos de `.cloudflared/shopcart.yml`. El despliegue no migra una base existente: un cambio de tablas requiere `DB_RESET=true … run --rm db-init` manual, que borra los datos.
+El sitio se publica con un túnel de Cloudflare gestionado en el host (`cloudflared` como servicio de systemd), fuera de docker compose. Las copias de referencia de su configuración están en `.cloudflared/` y las credenciales del túnel nunca se versionan. En el `.env` del servidor, `APP_URL_PUBLICA` y `CORS_ORIGIN` llevan la URL pública del túnel, y `FRONTEND_PORT` y `BACKEND_PORT` deben coincidir con los puertos de `.cloudflared/shopcart.yml`. Un cambio de tablas no requiere pasos manuales: llega en un script incremental, que `db-init` aplica en el despliegue sin borrar datos. Cómo respaldar y restaurar está en el [manual técnico](docs/manual-tecnico/README.md#operación).
 
 ### Opción manual
 

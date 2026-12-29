@@ -7,6 +7,15 @@ La aplicación tiene dos versiones de su estructura. La base de datos, la API y 
 | [Versión 1](#versión-1-módulos-por-capas) | 16 módulos, cada uno dividido en capas | Completa | Rama `main` |
 | [Versión 2](#versión-2-slices-con-puertos-y-adaptadores) | Un slice por caso de uso, con puertos y adaptadores | En migración: 2 módulos migrados y 14 pendientes al 26 de diciembre de 2026 | Rama `develop` |
 
+Cada versión tiene además su manual y su teoría:
+
+| Versión | Cómo se trabaja con ella | Conceptos en los que se basa |
+| :--- | :--- | :--- |
+| 1 | [docs/manual-tecnico/v1](docs/manual-tecnico/v1/README.md) | [docs/marco-teorico/v1](docs/marco-teorico/v1/README.md) |
+| 2 | [docs/manual-tecnico/v2](docs/manual-tecnico/v2/README.md) | [docs/marco-teorico/v2](docs/marco-teorico/v2/README.md) |
+
+El [manual de usuario](docs/manual-usuario/README.md) es uno solo, porque las pantallas son iguales en las dos.
+
 **Contenido**
 
 1. [Versión 1: módulos por capas](#versión-1-módulos-por-capas)
@@ -30,7 +39,7 @@ La aplicación tiene dos versiones de su estructura. La base de datos, la API y 
 
 Backend, frontend y base de datos son tres carpetas independientes, cada una con su README. `docker-compose.yml` las levanta juntas.
 
-[![Árbol del repositorio con Backend, Frontend, Database, diagramas, Docker Compose, CI y túnel](diagramas/v1/repositorio.svg)](diagramas/v1/repositorio.svg)
+[![Árbol del repositorio con Backend, Frontend, Database, diagramas, docs con el manual de usuario, el manual técnico y el marco teórico, Docker Compose, CI y túnel](diagramas/v1/repositorio.svg)](diagramas/v1/repositorio.svg)
 
 ### Capas del backend
 

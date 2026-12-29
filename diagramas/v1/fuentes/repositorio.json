@@ -98,6 +98,30 @@
       "parent": "repo"
     },
     {
+      "id": "docs",
+      "label": "docs/",
+      "sublabel": "manuales y teoría",
+      "parent": "repo"
+    },
+    {
+      "id": "docs_usuario",
+      "label": "manual-usuario/",
+      "sublabel": "cómo usar el sitio, por rol",
+      "parent": "docs"
+    },
+    {
+      "id": "docs_tecnico",
+      "label": "manual-tecnico/",
+      "sublabel": "instalar, operar y mantener",
+      "parent": "docs"
+    },
+    {
+      "id": "docs_marco",
+      "label": "marco-teorico/",
+      "sublabel": "conceptos y fuentes",
+      "parent": "docs"
+    },
+    {
       "id": "compose",
       "label": "docker-compose.yml",
       "sublabel": "base, Redis, correo, API y web",
